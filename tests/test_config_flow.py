@@ -1,9 +1,13 @@
 """Tests for the reduced Home Assistant configuration surface."""
 
+from unittest.mock import Mock
+
 import pytest
 
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.data_entry_flow import FlowResultType
+
+from custom_components.solvis_leo.config_flow import SolvisOptionsFlow
 
 from custom_components.solvis_leo.const import (
     CONF_HOST,
@@ -54,6 +58,7 @@ def skip_integration_setup(hass, monkeypatch) -> None:
         return True
 
     monkeypatch.setattr(hass.config_entries, "async_setup", skip)
+    monkeypatch.setattr(hass.config_entries, "async_schedule_reload", lambda _entry_id: None)
 
 
 @pytest.mark.asyncio
@@ -153,3 +158,40 @@ async def test_options_flow_rejects_incompatible_polling_intervals(hass, skip_in
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "init"
     assert result["errors"] == {"base": "poll_rate_invalid_high"}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("state", "expect_persist"),
+    [
+        (ConfigEntryState.SETUP_RETRY, True),
+        (ConfigEntryState.LOADED, False),
+    ],
+)
+async def test_options_flow_persists_data_and_schedules_reload_when_not_loaded(state, expect_persist) -> None:
+    """Updated connection settings must persist into entry.data while retrying."""
+    config_entry = Mock(spec=ConfigEntry)
+    config_entry.entry_id = "test_entry_id"
+    config_entry.title = "SolvisLeo 180"
+    config_entry.data = {CONF_NAME: "SolvisLeo 180", CONF_HOST: "10.0.0.131", CONF_PORT: 502, **POLLING_INTERVALS}
+    config_entry.options = {}
+    config_entry.state = state
+
+    flow = SolvisOptionsFlow(config_entry)
+    flow.hass = Mock()
+    flow.hass.config_entries.async_get_entry.return_value = config_entry
+
+    user_input = {CONF_HOST: "10.0.0.132", CONF_PORT: 502, **POLLING_INTERVALS}
+    result = await flow.async_step_init(user_input)
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == user_input
+    if expect_persist:
+        flow.hass.config_entries.async_update_entry.assert_called_once_with(
+            config_entry,
+            data={**config_entry.data, **user_input},
+        )
+        flow.hass.config_entries.async_schedule_reload.assert_called_once_with("test_entry_id")
+    else:
+        flow.hass.config_entries.async_update_entry.assert_not_called()
+        flow.hass.config_entries.async_schedule_reload.assert_not_called()

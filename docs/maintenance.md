@@ -2,11 +2,15 @@
 
 ## Laufzeit und Abhängigkeiten
 
-Die Integration verlangt **PyModbus ab 3.11.1 und unter 4**. Home Assistant
-wählt daraus die von Core vorgegebene Version. Das sind beispielsweise 3.11.1
-für Home Assistant 2025.9.4 und 3.13.1 für 2026.11.2. Der Parameter für die
-Modbus-Geräteadresse ist `device_id`. Die Testumgebung verwendet denselben
-Versionsbereich.
+Die Integration nutzt ab **Home Assistant 2026.12** die gemeinsame
+Modbus-Verbindung aus Core (`dependencies: ["modbus"]`,
+`homeassistant.components.modbus.async_get_unit` für das laufende Polling und
+`async_get_temporary_unit` für die Scan-Aktion) mit Unit-ID `1`. Im Manifest wird
+daher kein eigenes `pymodbus`-Paket mehr verlangt.
+
+Das eigenständige CLI-Werkzeug `tools/register_inventory.py` nutzt weiterhin
+`pymodbus>=3.11.1,<4`; diese Abhängigkeit verbleibt deshalb in
+`requirements.txt` für Entwicklung und Tests.
 
 Die frühere ARP-/MAC-Suche und die separate Hilfsfunktion zum Lesen einzelner
 Register hatten keine produktiven Aufrufer mehr. Sie sind mitsamt der nur dafür
@@ -14,14 +18,20 @@ benötigten Scapy-Abhängigkeit entfernt.
 
 ## Lebenszyklus der Verbindung
 
-Ein angelegter Modbus-Client wird geschlossen, wenn Verbindungsaufbau, erste
-Datenabfrage oder anschließendes Plattform-Setup fehlschlagen. Das gilt auch für
-einen abgebrochenen Start. Unvollständige Laufzeitdaten werden dabei entfernt.
+Die TCP-Verbindung wird von Home Assistant Core verwaltet und mit anderen
+Modbus-Integrationen für denselben Host/Port geteilt. Beim Einrichten registriert
+`async_get_unit` einen Entlade-Callback (`async_on_unload`), der die Nutzung
+beim Entladen oder bei einem fehlgeschlagenen Setup wieder freigibt.
+Unvollständige Laufzeitdaten in `hass.data` werden dabei entfernt.
 
 Beim Entladen werden zuerst die HA-Plattformen entladen. Schlägt das fehl, bleiben
-Verbindung und Laufzeitdaten für die weiterhin geladenen Entitäten erhalten. Nach
-erfolgreichem Entladen werden Client und Daten bereinigt; ein Fehler beim Schließen
-wird protokolliert und verhindert die übrige Bereinigung nicht.
+die Laufzeitdaten für die weiterhin geladenen Entitäten erhalten.
+
+Werden Verbindungs- oder Abfrageeinstellungen im Optionsdialog geändert, während
+die Integration nicht geladen ist (etwa im Zustand `SETUP_RETRY` nach einer
+IP-Änderung), speichert der Optionsfluss die neuen Werte direkt in `entry.data`
+und plant ein sofortiges Neuladen. Zusätzlich übernimmt `async_setup_entry`
+offene `entry.options`, bevor die Modbus-Verbindung aufgebaut wird.
 
 ## Diagnose ohne zusätzliche Registerabfragen
 

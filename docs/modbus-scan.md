@@ -90,6 +90,7 @@ back to individual reads. Start with a small range and increase it as needed;
 connection and does not modify polling, learned availability, registers or entities.
 
 The action is adapted from the [upstream range-scan commit](https://github.com/tbrtje/hass_solvis_control/commit/509e35cd4863f813f74f8117cdbefefa7f4fd348),
-using this fork's `solvis_leo` domain and connection settings. The integration uses
-the PyModbus `device_id` parameter. The action maps its existing `slave_id` option
-to that parameter, so existing action calls remain valid.
+using this fork's `solvis_leo` domain and connection settings. It uses Home
+Assistant's shared Modbus connection via `async_get_temporary_unit` and passes
+the action's existing `slave_id` option as `unit_id`, so existing action calls
+remain valid.

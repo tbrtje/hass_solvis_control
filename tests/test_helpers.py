@@ -12,6 +12,7 @@ from custom_components.solvis_leo.utils import helpers
 from tests.dummies import DummyConfigEntry, DummyEntity, DummyEntityRegistry, DummyRegister
 from custom_components.solvis_leo.sensor import SolvisSensor
 from homeassistant.const import EntityCategory
+from homeassistant.helpers.entity import DeviceInfo
 from custom_components.solvis_leo.const import (
     DOMAIN,
     MANUFACTURER,
@@ -33,13 +34,13 @@ def test_generate_device_info():
     name = "TestDevice"
     info = helpers.generate_device_info(entry, host, name)
 
-    assert isinstance(info, dict)
-    assert (DOMAIN, host) in info["identifiers"]
-    assert info["name"] == name
-    assert info["manufacturer"] == MANUFACTURER
-    assert info["model"] == "SolvisLeo 180 (SC3)"
-    assert info["sw_version"] == "1.0.1"
-    assert info["hw_version"] == "1.0"
+    assert isinstance(info, DeviceInfo)
+    assert (DOMAIN, host) in info.identifiers
+    assert info.name == name
+    assert info.manufacturer == MANUFACTURER
+    assert info.model == "SolvisLeo 180 (SC3)"
+    assert info.sw_version == "1.0.1"
+    assert info.hw_version == "1.0"
 
 
 # # # Tests for remove_old_entities # # #
@@ -245,27 +246,3 @@ async def test_async_setup_solvis_entities_sensor(monkeypatch):
     assert sensor.state_class == "measurement"
     assert sensor.entity_category == EntityCategory.DIAGNOSTIC
     assert sensor.suggested_display_precision == 1
-
-
-# # # Tests for create_modbus_client # # #
-
-
-def test_create_modbus_client_uses_sc3_defaults(monkeypatch):
-    captured = {}
-
-    class DummyClient:
-        def __init__(self, **kwargs):
-            captured.update(kwargs)
-
-    monkeypatch.setattr(helpers, "AsyncModbusTcpClient", DummyClient)
-    client = helpers.create_modbus_client("127.0.0.1", 502)
-
-    assert isinstance(client, DummyClient)
-    assert captured == {
-        "host": "127.0.0.1",
-        "port": 502,
-        "timeout": 2.0,
-        "retries": 1,
-        "reconnect_delay": 0.5,
-        "reconnect_delay_max": 5.0,
-    }

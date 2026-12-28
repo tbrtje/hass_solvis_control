@@ -4,20 +4,15 @@ from asyncio import sleep
 from collections import deque
 from typing import Any
 
-from pymodbus.exceptions import ConnectionException, ModbusException
+from homeassistant.components.modbus.connection import async_get_temporary_unit
+from homeassistant.core import HomeAssistant
+from modbus_connection import ModbusError, ModbusExceptionError, ModbusTcpParams
 
-from .utils.helpers import create_modbus_client
 
-
-def _register_values(response: Any, count: int) -> tuple[list[int] | None, dict]:
-    """Accept only complete UInt16 responses; return errors for single reads."""
-    if response is None:
+def _register_values(values: Any, count: int) -> tuple[list[int] | None, dict]:
+    """Accept only complete UInt16 sequences; return errors for single reads."""
+    if values is None:
         return None, {"error": "Empty response"}
-    if response.isError():
-        code = getattr(response, "exception_code", None)
-        return None, {"error": "Modbus exception response", "exception_code": code}
-
-    values = getattr(response, "registers", None)
     if not isinstance(values, (list, tuple)) or len(values) != count:
         return None, {"error": f"Expected {count} register(s) in the response"}
     if any(type(value) is not int or not 0 <= value <= 65535 for value in values):
@@ -40,6 +35,7 @@ def _format_value(address: int, register_type: str, raw: int) -> dict:
 
 
 async def scan_modbus_range(
+    hass: HomeAssistant,
     host: str,
     port: int,
     start_address: int,
@@ -51,9 +47,9 @@ async def scan_modbus_range(
 ) -> dict[str, Any]:
     """Scan validated inclusive bounds, falling back to individual SC3 reads.
 
-    A scan owns a separate client and never changes the polling coordinator.
-    Protocol rejections are local to a register. A transport failure aborts the
-    remaining scan and returns the readings already collected.
+    Uses Home Assistant's shared Modbus connection and never changes the polling
+    coordinator. Protocol rejections are local to a register. A transport
+    failure aborts the remaining scan and returns the readings already collected.
     """
     register_types = ("input", "holding") if register_type == "both" else (register_type,)
     result = {
@@ -69,19 +65,34 @@ async def scan_modbus_range(
         "errors": [],
         "aborted": False,
     }
-    client = create_modbus_client(host=host, port=port, retries=0)
-    try:
-        if not await client.connect():
-            raise ConnectionException("Could not connect to the SC3 controller")
-
+    async with async_get_temporary_unit(hass, ModbusTcpParams(host=host, port=port), unit_id=slave_id) as unit:
         for current_type in register_types:
-            read = client.read_input_registers if current_type == "input" else client.read_holding_registers
+            read = unit.read_input_registers if current_type == "input" else unit.read_holding_registers
             pending = deque((address, min(batch_size, end_address - address + 1)) for address in range(start_address, end_address + 1, batch_size))
             while pending:
                 address, count = pending.popleft()
                 try:
-                    response = await read(address=address, count=count, device_id=slave_id)
-                except (ModbusException, OSError, TimeoutError) as error:
+                    response = await read(address=address, count=count)
+                except ModbusExceptionError as err:
+                    if delay:
+                        await sleep(delay)
+                    if count > 1:
+                        # SC3 rejects many reads that do not start at a GLT block's
+                        # base address, even when some addresses in a batch exist.
+                        pending.extendleft((single, 1) for single in reversed(range(address, address + count)))
+                    else:
+                        code = getattr(err, "exception_code", None)
+                        result["errors"].append(
+                            {
+                                "register": address,
+                                "type": current_type,
+                                "count": 1,
+                                "error": "Modbus exception response",
+                                "exception_code": int(code) if code is not None else None,
+                            }
+                        )
+                    continue
+                except (ModbusError, OSError, TimeoutError) as error:
                     result["errors"].append(
                         {
                             "register": address,
@@ -100,8 +111,6 @@ async def scan_modbus_range(
                 if values is not None:
                     result["results"].extend(_format_value(address + offset, current_type, raw) for offset, raw in enumerate(values))
                 elif count > 1:
-                    # SC3 rejects many reads that do not start at a GLT block's
-                    # base address, even when some addresses in a batch exist.
                     pending.extendleft((single, 1) for single in reversed(range(address, address + count)))
                 else:
                     result["errors"].append(
@@ -113,5 +122,3 @@ async def scan_modbus_range(
                         }
                     )
         return result
-    finally:
-        client.close()

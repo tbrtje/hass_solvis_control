@@ -10,8 +10,8 @@ from datetime import timedelta
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.helpers import entity_registry as er
-from pymodbus.exceptions import ConnectionException, ModbusException
-from .utils.helpers import ensure_connected, generate_unique_id
+from modbus_connection import ModbusConnectionError, ModbusError
+from .utils.helpers import generate_unique_id
 from .const import (
     CONF_HOST,
     CONF_PORT,
@@ -81,11 +81,6 @@ class SolvisModbusCoordinator(DataUpdateCoordinator):
         if not required_names:
             return parsed_data
 
-        # check connection
-        if not await ensure_connected(self.modbus):
-            _LOGGER.error("Initial Modbus (re)connect failed, aborting update")
-            raise UpdateFailed("Initial Modbus (re)connect failed")
-
         for register in REGISTERS:
             _LOGGER.debug(f"[{register.name} | {register.address}] Checking...")
 
@@ -111,17 +106,12 @@ class SolvisModbusCoordinator(DataUpdateCoordinator):
                     continue
                 self._poll_remaining[register.name] = self.poll_rate_default
 
-            # check connection / reconnect
-            if not await ensure_connected(self.modbus):
-                _LOGGER.error(f"[{register.name} | {register.address}] Cannot read: connection lost")
-                raise UpdateFailed(f"[{register.name} | {register.address}] Connection lost")
-
             try:
                 words = await self._async_read_words(register)
                 parsed_data[register.name] = self._decode_words(register, words)
-            except (ModbusException, OSError, TimeoutError) as err:
-                if isinstance(err, ConnectionException) or not self.modbus.connected:
-                    raise UpdateFailed(f"[{register.name} | {register.address}] Connection lost during read") from err
+            except ModbusConnectionError as err:
+                raise UpdateFailed(f"[{register.name} | {register.address}] Connection to {self.host}:{self.port} failed: {err}") from err
+            except (ModbusError, OSError, TimeoutError) as err:
                 self._record_register_failure(register, parsed_data, failed_addresses, f"Exception during read: {err}")
                 continue
             except (ValueError, struct.error) as err:
@@ -136,15 +126,15 @@ class SolvisModbusCoordinator(DataUpdateCoordinator):
     async def _async_read_words(self, register: ModbusFieldConfig) -> list[int]:
         """Read one declared register/block and reject incomplete responses."""
         read = self.modbus.read_input_registers if register.register == RegisterType.INPUT else self.modbus.read_holding_registers
-        response = await read(address=register.address, count=register.count)
-        if response is None or hasattr(response, "isError") and response.isError():
-            raise ValueError(f"Modbus error while reading register: {response}")
-        words = getattr(response, "registers", None)
-        if not words:
-            raise ValueError(f"Invalid Modbus response: {response}")
+        words = await read(address=register.address, count=register.count)
+        if not isinstance(words, (list, tuple)) or not words:
+            raise ValueError(f"Invalid Modbus response: {words}")
         if len(words) < register.count:
             raise ValueError(f"Short block read: expected {register.count} registers, got {len(words)}")
-        return words[: register.count]
+        selected = list(words[: register.count])
+        if any(type(word) is not int or not 0 <= word <= 0xFFFF for word in selected):
+            raise ValueError(f"Invalid Modbus register values: {selected}")
+        return selected
 
     def _decode_words(self, register: ModbusFieldConfig, words: list[int]) -> int | float | tuple[int, ...] | None:
         """Use the same scaling and encoding for polling and command read-back."""
@@ -153,14 +143,11 @@ class SolvisModbusCoordinator(DataUpdateCoordinator):
             if register.datatype == DataType.UINT32:
                 return round((words[0] | words[1] << 16) * register.multiplier, 2)
             return words
+        packed = struct.pack(">H", words[0] & 0xFFFF)
         if register.datatype == DataType.UINT16:
-            raw = words[0] & 0xFFFF
-            if register.byte_swap:
-                raw = struct.unpack("<H", struct.pack(">H", raw))[0]
+            raw = struct.unpack("<H" if register.byte_swap else ">H", packed)[0]
         else:
-            raw = self.modbus.convert_from_registers(words, data_type=self.modbus.DATATYPE.INT16, word_order="big")
-            if register.byte_swap:
-                raw = struct.unpack("<h", struct.pack(">h", raw))[0]
+            raw = struct.unpack("<h" if register.byte_swap else ">h", packed)[0]
         if register.register == RegisterType.INPUT and register.address in SC3_TEMPERATURE_ADDRESSES and raw in SC3_INVALID_TEMPERATURE_READINGS:
             _LOGGER.debug("[%s | %s] Invalid temperature reading: %s", register.name, register.address, raw)
             return None
@@ -180,13 +167,9 @@ class SolvisModbusCoordinator(DataUpdateCoordinator):
             word = int.from_bytes(word.to_bytes(2, "little"), "big")
         async with self._io_lock:
             try:
-                if not await ensure_connected(self.modbus):
-                    raise HomeAssistantError("Could not connect to the SC3")
-                response = await self.modbus.write_register(register.address, word, device_id=1)
-            except (ModbusException, OSError, TimeoutError) as err:
+                await self.modbus.write_register(register.address, word)
+            except (ModbusError, OSError, TimeoutError) as err:
                 raise HomeAssistantError(f"Could not write {name}: {err}") from err
-            if response is None or response.isError():
-                raise HomeAssistantError(f"The SC3 rejected the write to {name}")
 
             data = dict(self.data or {})
             try:
@@ -195,7 +178,7 @@ class SolvisModbusCoordinator(DataUpdateCoordinator):
                 for alias in REGISTERS:
                     if alias.address == register.address and alias.register == register.register and alias.name in required:
                         data[alias.name] = self._decode_words(alias, words)
-            except (ModbusException, OSError, TimeoutError, ValueError, struct.error) as err:
+            except (ModbusError, OSError, TimeoutError, ValueError, struct.error) as err:
                 self._record_register_failure(register, data, set(), f"Command read-back failed: {err}")
                 self._poll_remaining[name] = 0
                 self.data = data

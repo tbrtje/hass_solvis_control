@@ -4,46 +4,41 @@ Tests for SolvisLeo 180 Control Init
 Version: v2.1.0
 """
 
-import pytest
 import asyncio
-from importlib.resources import files
-
-import homeassistant.helpers.event as event
-from packaging.requirements import Requirement
-
 from unittest.mock import AsyncMock, MagicMock
-from custom_components.solvis_leo.coordinator import SolvisModbusCoordinator
-from custom_components.solvis_leo.const import DATA_COORDINATOR
-from homeassistant.config_entries import ConfigEntry, ConfigEntryState, ConfigEntryNotReady
+
+from modbus_connection import ModbusTcpParams
+import pytest
+
 from custom_components.solvis_leo import (
+    async_migrate_entry,
     async_setup_entry,
     async_unload_entry,
-    async_migrate_entry,
     manifest,
     options_update_listener,
 )
 from custom_components.solvis_leo.const import (
-    DOMAIN,
-    CONF_NAME,
     CONF_HOST,
+    CONF_NAME,
     CONF_PORT,
+    CONFIG_ENTRY_MINOR_VERSION,
+    CONFIG_ENTRY_VERSION,
+    DATA_COORDINATOR,
+    DOMAIN,
     POLL_RATE_DEFAULT,
     POLL_RATE_HIGH,
     POLL_RATE_SLOW,
-    CONFIG_ENTRY_MINOR_VERSION,
-    CONFIG_ENTRY_VERSION,
 )
+from custom_components.solvis_leo.coordinator import SolvisModbusCoordinator
+from homeassistant.config_entries import ConfigEntry, ConfigEntryNotReady, ConfigEntryState
+import homeassistant.helpers.event as event
 
 
-def test_pymodbus_requirement_allows_home_assistant_core_version():
-    """A local install can mask a conflict with the Core package constraint."""
-    constraints = files("homeassistant").joinpath("package_constraints.txt").read_text(encoding="utf-8")
-    pin = next((line for line in constraints.splitlines() if line.startswith("pymodbus==")), None)
-    if pin is None:
-        pytest.skip("Home Assistant Core has no exact PyModbus pin")
-
-    requirement = next(requirement for requirement in map(Requirement, manifest["requirements"]) if requirement.name == "pymodbus")
-    assert pin.removeprefix("pymodbus==") in requirement.specifier
+def test_manifest_uses_home_assistant_shared_modbus():
+    """The integration delegates Modbus transport to Home Assistant Core."""
+    assert manifest["dependencies"] == ["modbus"]
+    assert "modbus" in manifest["connectivity"]
+    assert not any("pymodbus" in req for req in manifest["requirements"])
 
 
 def dummy_update_entry(entry, **kwargs):
@@ -80,17 +75,16 @@ def extended_config_entry(mock_config_entry) -> ConfigEntry:
 
 @pytest.mark.asyncio
 async def test_async_setup_entry(hass, extended_config_entry, monkeypatch):
-    """Test async_setup_entry sets up the integration data correctly."""
-
+    """Test async_setup_entry acquires a shared Modbus unit and sets up data."""
     async def dummy_forward(*args, **kwargs):
         return True
 
     monkeypatch.setattr(hass.config_entries, "async_forward_entry_setups", dummy_forward)
     monkeypatch.setattr(hass.config_entries, "async_update_entry", dummy_update_entry)
 
-    fake_client = AsyncMock()
-    fake_client.connect.return_value = True
-    monkeypatch.setattr("custom_components.solvis_leo.create_modbus_client", lambda host, port: fake_client)
+    fake_unit = MagicMock()
+    get_unit = MagicMock(return_value=fake_unit)
+    monkeypatch.setattr("custom_components.solvis_leo.async_get_unit", get_unit)
 
     async def dummy_first_refresh(self):
         return
@@ -101,6 +95,41 @@ async def test_async_setup_entry(hass, extended_config_entry, monkeypatch):
     assert result is True
     assert DOMAIN in hass.data
     assert extended_config_entry.entry_id in hass.data[DOMAIN]
+    get_unit.assert_called_once_with(
+        hass,
+        extended_config_entry,
+        ModbusTcpParams(host="127.0.0.1", port=502),
+        unit_id=1,
+    )
+
+
+@pytest.mark.asyncio
+async def test_setup_entry_merges_options_into_data(hass, extended_config_entry, monkeypatch):
+    """Options saved while the update listener was not registered merge into data before connecting."""
+    extended_config_entry.options = {CONF_HOST: "192.0.2.54", CONF_PORT: 1502}
+    monkeypatch.setattr(hass.config_entries, "async_update_entry", dummy_update_entry)
+
+    get_unit = MagicMock(return_value=MagicMock())
+    monkeypatch.setattr("custom_components.solvis_leo.async_get_unit", get_unit)
+    monkeypatch.setattr(
+        SolvisModbusCoordinator,
+        "async_config_entry_first_refresh",
+        AsyncMock(side_effect=ConfigEntryNotReady("Offline")),
+    )
+
+    with pytest.raises(ConfigEntryNotReady):
+        await async_setup_entry(hass, extended_config_entry)
+
+    assert extended_config_entry.data[CONF_HOST] == "192.0.2.54"
+    assert extended_config_entry.data[CONF_PORT] == 1502
+    assert extended_config_entry.options == {}
+    get_unit.assert_called_once_with(
+        hass,
+        extended_config_entry,
+        ModbusTcpParams(host="192.0.2.54", port=1502),
+        unit_id=1,
+    )
+    assert extended_config_entry.entry_id not in hass.data[DOMAIN]
 
 
 @pytest.mark.asyncio
@@ -130,63 +159,26 @@ async def test_setup_entry_missing_port(hass, extended_config_entry, monkeypatch
 
 
 @pytest.mark.asyncio
-async def test_setup_entry_connect_returns_false_raises_not_ready(hass, extended_config_entry, monkeypatch):
-    """Test Modbus connect returns False triggers ConfigEntryNotReady."""
-    fake_client = AsyncMock()
-    fake_client.close = MagicMock()
-    fake_client.connect.return_value = False
-    monkeypatch.setattr(
-        "custom_components.solvis_leo.create_modbus_client",
-        lambda host, port: fake_client,
-    )
-    with pytest.raises(ConfigEntryNotReady):
-        await async_setup_entry(hass, extended_config_entry)
-    fake_client.close.assert_called_once_with()
-    assert extended_config_entry.entry_id not in hass.data[DOMAIN]
-
-
-@pytest.mark.asyncio
-async def test_failed_platform_setup_closes_connected_client(hass, extended_config_entry, monkeypatch):
-    client = MagicMock()
-    client.connect = AsyncMock(return_value=True)
-    monkeypatch.setattr("custom_components.solvis_leo.create_modbus_client", lambda **kwargs: client)
+async def test_failed_platform_setup_cleans_up_entry_data(hass, extended_config_entry, monkeypatch):
+    monkeypatch.setattr("custom_components.solvis_leo.async_get_unit", MagicMock(return_value=MagicMock()))
     monkeypatch.setattr(SolvisModbusCoordinator, "async_config_entry_first_refresh", AsyncMock())
     monkeypatch.setattr(hass.config_entries, "async_forward_entry_setups", AsyncMock(side_effect=RuntimeError("Platform setup failed")))
 
     with pytest.raises(RuntimeError, match="Platform setup failed"):
         await async_setup_entry(hass, extended_config_entry)
 
-    client.close.assert_called_once_with()
     assert extended_config_entry.entry_id not in hass.data[DOMAIN]
 
 
 @pytest.mark.asyncio
-async def test_setup_entry_connect_exception_raises_not_ready(hass, extended_config_entry, monkeypatch):
-    """Test Modbus connect exception triggers ConfigEntryNotReady."""
-    fake_client = AsyncMock()
-    fake_client.close = MagicMock()
-    fake_client.connect.side_effect = Exception("Connection error")
-    monkeypatch.setattr(
-        "custom_components.solvis_leo.create_modbus_client",
-        lambda host, port: fake_client,
-    )
-    with pytest.raises(ConfigEntryNotReady):
-        await async_setup_entry(hass, extended_config_entry)
-    fake_client.close.assert_called_once_with()
-
-
-@pytest.mark.asyncio
 @pytest.mark.parametrize("failure", [ConfigEntryNotReady("First read failed"), asyncio.CancelledError()])
-async def test_failed_first_refresh_closes_connected_client(hass, extended_config_entry, monkeypatch, failure):
-    client = MagicMock()
-    client.connect = AsyncMock(return_value=True)
-    monkeypatch.setattr("custom_components.solvis_leo.create_modbus_client", lambda **kwargs: client)
+async def test_failed_first_refresh_cleans_up_entry_data(hass, extended_config_entry, monkeypatch, failure):
+    monkeypatch.setattr("custom_components.solvis_leo.async_get_unit", MagicMock(return_value=MagicMock()))
     monkeypatch.setattr(SolvisModbusCoordinator, "async_config_entry_first_refresh", AsyncMock(side_effect=failure))
 
     with pytest.raises(type(failure)):
         await async_setup_entry(hass, extended_config_entry)
 
-    client.close.assert_called_once_with()
     assert extended_config_entry.entry_id not in hass.data[DOMAIN]
 
 
@@ -196,12 +188,7 @@ async def test_failed_first_refresh_closes_connected_client(hass, extended_confi
 @pytest.mark.asyncio
 async def test_async_unload_entry(hass, extended_config_entry, monkeypatch):
     """Test async_unload_entry."""
-
     hass.data.setdefault(DOMAIN, {})[extended_config_entry.entry_id] = {}
-
-    client = AsyncMock()
-    client.close = lambda: None
-    extended_config_entry.runtime_data = {"modbus": client}
 
     async def dummy_unload(*args, **kwargs):
         return True
@@ -216,12 +203,7 @@ async def test_async_unload_entry(hass, extended_config_entry, monkeypatch):
 @pytest.mark.asyncio
 async def test_async_unload_entry_failure(hass, extended_config_entry, monkeypatch):
     """Test async_unload_entry does not remove the entry from hass.data if unload fails."""
-
     hass.data.setdefault(DOMAIN, {})[extended_config_entry.entry_id] = {}
-
-    client = AsyncMock()
-    client.close = MagicMock()
-    extended_config_entry.runtime_data = {"modbus": client}
 
     async def dummy_unload_fail(*args, **kwargs):
         return False
@@ -231,30 +213,6 @@ async def test_async_unload_entry_failure(hass, extended_config_entry, monkeypat
 
     assert result is False
     assert extended_config_entry.entry_id in hass.data[DOMAIN]
-    client.close.assert_not_called()
-
-
-@pytest.mark.asyncio
-async def test_unload_entry_close_exception_removes_entry(hass, extended_config_entry, monkeypatch):
-    """A close error must not leave data behind after successful platform unload."""
-    hass.data.setdefault(DOMAIN, {})[extended_config_entry.entry_id] = {}
-    client = AsyncMock()
-
-    def close_raise():
-        raise Exception("Close failed")
-
-    client.close = close_raise
-    extended_config_entry.runtime_data = {"modbus": client}
-
-    async def dummy_unload_platforms(entry, platforms):
-        return True
-
-    monkeypatch.setattr(hass.config_entries, "async_unload_platforms", dummy_unload_platforms)
-
-    result = await async_unload_entry(hass, extended_config_entry)
-
-    assert result is True
-    assert extended_config_entry.entry_id not in hass.data[DOMAIN]
 
 
 # # # Tests for async_migrate_entry # # #

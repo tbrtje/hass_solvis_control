@@ -6,9 +6,8 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import UpdateFailed
-from pymodbus.exceptions import ConnectionException
+from modbus_connection import IllegalDataAddressError, ModbusConnectionError
 
-from tests.modbus import FakeModbusResponse
 from tests.test_integration import setup_recorded_anlage
 
 
@@ -29,13 +28,13 @@ async def test_command_publishes_read_back_without_waiting_for_polling(hass, dom
     await hass.services.async_call(domain, service, {"entity_id": entity_id, **data}, blocking=True)
     await hass.async_block_till_done()
 
-    assert client.writes == [(address, word, 1)]
+    assert client.writes == [(address, word)]
     assert client.request_count("holding", address) == reads_before + 1
     assert client.request_count("input", 33025) == healthy_reads
     assert hass.states.get(entity_id).state == expected
 
 
-@pytest.mark.parametrize("response", [None, FakeModbusResponse([], exception_code=2), ConnectionException("Offline")])
+@pytest.mark.parametrize("error", [IllegalDataAddressError(2), ModbusConnectionError("Offline"), TimeoutError("Timeout")])
 @pytest.mark.parametrize(
     ("domain", "service", "entity_id", "data", "address"),
     [
@@ -44,11 +43,11 @@ async def test_command_publishes_read_back_without_waiting_for_polling(hass, dom
         ("switch", "turn_on", "switch.solvisleo_180_warm_water_reheat_start", {}, 2322),
     ],
 )
-async def test_failed_write_raises_in_home_assistant(hass, response, domain, service, entity_id, data, address):
+async def test_failed_write_raises_in_home_assistant(hass, error, domain, service, entity_id, data, address):
     client, _, _ = await setup_recorded_anlage(hass)
     previous = hass.states.get(entity_id).state
     read_count = client.request_count("holding", address)
-    writer = AsyncMock(side_effect=response) if isinstance(response, Exception) else AsyncMock(return_value=response)
+    writer = AsyncMock(side_effect=error)
 
     with patch.object(client, "write_register", writer), pytest.raises(HomeAssistantError):
         await hass.services.async_call(domain, service, {"entity_id": entity_id, **data}, blocking=True)
@@ -65,7 +64,7 @@ async def test_read_back_failure_does_not_retry_the_write(hass):
         with pytest.raises(HomeAssistantError, match="sent.*read back"):
             await hass.services.async_call("select", "select_option", {"entity_id": entity_id, "option": "3"}, blocking=True)
 
-    assert client.writes == [(2818, 3, 1)]
+    assert client.writes == [(2818, 3)]
     assert hass.states.get(entity_id).state == previous
     await coordinator.async_refresh()
     await hass.async_block_till_done()

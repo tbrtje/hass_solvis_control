@@ -23,7 +23,10 @@ async def test_diagnostics_do_not_read_registers(hass, dummy_coordinator, dummy_
     coordinator.modbus.read_holding_registers = AsyncMock()
     hass.data[DOMAIN] = {dummy_config_entry.entry_id: {DATA_COORDINATOR: coordinator}}
 
-    with patch("pymodbus.client.AsyncModbusTcpClient", side_effect=AssertionError("Diagnostics must not open a connection")):
+    with (
+        patch("homeassistant.components.modbus.async_get_unit", side_effect=AssertionError("Diagnostics must not open a connection")),
+        patch("homeassistant.components.modbus.connection.async_get_temporary_unit", side_effect=AssertionError("Diagnostics must not open a connection")),
+    ):
         result = await async_get_config_entry_diagnostics(hass, dummy_config_entry)
 
     coordinator.modbus.read_input_registers.assert_not_awaited()

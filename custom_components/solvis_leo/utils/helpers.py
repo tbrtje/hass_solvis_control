@@ -11,8 +11,6 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from pymodbus.exceptions import ConnectionException
-from pymodbus.client import AsyncModbusTcpClient
 
 from custom_components.solvis_leo.const import (
     CONF_NAME,
@@ -214,41 +212,3 @@ async def async_setup_solvis_entities(
 
     async_add_entities(entities)
     _LOGGER.info(f"Successfully added {len(entities)} entities")
-
-
-async def ensure_connected(client) -> bool:
-    """
-    Ensure the Modbus client is connected.
-    If not, attempt one reconnect and return success state.
-    """
-    if not client.connected:
-        _LOGGER.debug("Modbus client not connected. Reconnecting...")
-        try:
-            connected = await client.connect()
-            if connected is False:
-                _LOGGER.error("Modbus reconnect failed: connect() returned False")
-                return False
-            _LOGGER.debug("Modbus reconnect successful")
-        except ConnectionException as e:
-            _LOGGER.error(f"Modbus reconnect failed: {e}")
-            return False
-    return True
-
-
-def create_modbus_client(
-    host: str,
-    port: int,
-    timeout: float = 2.0,
-    retries: int = 1,
-    reconnect_delay: float = 0.5,
-    reconnect_delay_max: float = 5.0,
-) -> AsyncModbusTcpClient:
-    """Create the Modbus client with settings suitable for the SC3 controller."""
-    return AsyncModbusTcpClient(
-        host=host,
-        port=port,
-        timeout=timeout,
-        retries=retries,
-        reconnect_delay=reconnect_delay,
-        reconnect_delay_max=reconnect_delay_max,
-    )

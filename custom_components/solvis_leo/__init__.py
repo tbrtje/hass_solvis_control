@@ -4,32 +4,33 @@ Module to integrate solvis heaters to.
 
 """Solvis integration."""
 
+import json
 import logging
-import os, json
+import os
 
+from homeassistant.components.modbus import async_get_unit
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import config_validation as cv
-from pymodbus.client import AsyncModbusTcpClient
-from homeassistant.config_entries import ConfigEntryNotReady
-from .utils.helpers import active_entity_unique_ids, create_modbus_client, remove_old_entities
-from .coordinator import SolvisModbusCoordinator
-from .services import async_setup_services
+from modbus_connection import ModbusTcpParams
 
 from .const import (
     CONF_HOST,
-    CONF_PORT,
     CONF_NAME,
+    CONF_PORT,
     CONFIG_ENTRY_DATA_KEYS,
     CONFIG_ENTRY_MINOR_VERSION,
     CONFIG_ENTRY_VERSION,
     DATA_COORDINATOR,
     DOMAIN,
-    POLL_RATE_SLOW,
     POLL_RATE_DEFAULT,
     POLL_RATE_HIGH,
+    POLL_RATE_SLOW,
 )
+from .coordinator import SolvisModbusCoordinator
+from .services import async_setup_services
+from .utils.helpers import active_entity_unique_ids, remove_old_entities
 
 PLATFORMS: [Platform] = [
     Platform.SENSOR,
@@ -72,6 +73,9 @@ def _normalized_config_data(*sources: dict) -> dict:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Solvis device from a config entry."""
+    if entry.options:
+        new_data = _normalized_config_data(entry.data, entry.options)
+        hass.config_entries.async_update_entry(entry, data=new_data, options={})
 
     conf_host = entry.data.get(CONF_HOST)
     conf_port = entry.data.get(CONF_PORT)
@@ -81,20 +85,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     hass.data.setdefault(DOMAIN, {})
 
-    # Create modbus client
-    client = create_modbus_client(
-        host=conf_host,
-        port=conf_port,
-    )
-    entry.runtime_data = {"modbus": client}
+    entry.runtime_data = {
+        "modbus": async_get_unit(
+            hass,
+            entry,
+            ModbusTcpParams(host=conf_host, port=conf_port),
+            unit_id=1,
+        )
+    }
 
     try:
-        try:
-            if not await client.connect():
-                raise ConfigEntryNotReady("SolvisLeo 180 Control not reachable")
-        except Exception as err:
-            raise ConfigEntryNotReady("SolvisLeo 180 Control not reachable") from err
-
         coordinator = SolvisModbusCoordinator(hass, entry)
         await coordinator.async_config_entry_first_refresh()
         hass.data[DOMAIN][entry.entry_id] = {DATA_COORDINATOR: coordinator}
@@ -107,8 +107,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
         entry.async_on_unload(entry.add_update_listener(options_update_listener))
     except BaseException:
-        # Cancellation and failed first refreshes also own a connected client.
-        _close_client(client)
         hass.data[DOMAIN].pop(entry.entry_id, None)
         raise
 
@@ -121,17 +119,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
         return False
-    _close_client(entry.runtime_data["modbus"])
     hass.data[DOMAIN].pop(entry.entry_id, None)
     return True
-
-
-def _close_client(client: AsyncModbusTcpClient) -> None:
-    """Preserve the original setup failure and always finish unload cleanup."""
-    try:
-        client.close()
-    except Exception:
-        _LOGGER.exception("Error closing Modbus connection")
 
 
 async def options_update_listener(hass: HomeAssistant, config_entry: ConfigEntry):

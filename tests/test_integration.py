@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from homeassistant.helpers import entity_registry as er
 
 from custom_components.solvis_leo.const import (
@@ -261,7 +261,7 @@ async def setup_recorded_anlage(
     )
     entry.add_to_hass(hass)
 
-    with patch("custom_components.solvis_leo.create_modbus_client", return_value=client):
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
         assert await hass.config_entries.async_setup(entry.entry_id)
         await hass.async_block_till_done()
 
@@ -324,7 +324,7 @@ async def test_reload_keeps_every_recorded_entity(hass) -> None:
     legacy_s5_entity_id = "sensor.solvisleo_180_solarvorlauf_sekundar_temperatur_s5"
     registry.async_update_entity(s5_entity_id, new_entity_id=legacy_s5_entity_id, disabled_by=None)
 
-    with patch("custom_components.solvis_leo.create_modbus_client", return_value=client):
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
         assert await hass.config_entries.async_reload(entry.entry_id)
         await hass.async_block_till_done()
 
@@ -521,7 +521,7 @@ async def test_tank_fuhler_fault_invalidates_storage_energy_immediately(hass, ad
     energy_id = "sensor.solvisleo_180_stored_energy_of_stratified_storage_reference_12_degc"
     previous_temperature = hass.states.get(temperature_id).state
     previous_energy = hass.states.get(energy_id).state
-    healthy_words = (await client.read_input_registers(address, 1)).registers
+    healthy_words = await client.read_input_registers(address, 1)
     client.set_registers("input", address, [raw_fault])
     client.set_registers("input", 33033, [(-55) & 0xFFFF])
 
@@ -574,7 +574,7 @@ async def test_disabled_entity_stops_its_modbus_reads(hass, entity_id, register_
     assert client.request_count(register_type, address) == reads_before
     assert client.request_count("input", 33549) == healthy_reads_before + 1
 
-    with patch("custom_components.solvis_leo.create_modbus_client", return_value=client):
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
         assert await hass.config_entries.async_reload(entry.entry_id)
         await hass.async_block_till_done()
     coordinator = hass.data[DOMAIN][entry.entry_id][DATA_COORDINATOR]
@@ -655,7 +655,7 @@ async def test_enabled_derived_sensor_keeps_disabled_source_registers_polling(ha
         assert name not in coordinator.data
 
     registry.async_update_entity(derived.entity_id, disabled_by=None)
-    with patch("custom_components.solvis_leo.create_modbus_client", return_value=client):
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
         assert await hass.config_entries.async_reload(entry.entry_id)
         await hass.async_block_till_done()
 
@@ -677,7 +677,7 @@ async def test_weekly_schedule_is_polled_while_either_entity_is_enabled(hass, en
     client.set_registers("holding", 34048, [24, 32, 0, 0, 0, 0] * 7)
     enabled = registry.async_update_entity(enabled_id, new_entity_id=f"{enabled_domain}.mein_wochenplan", disabled_by=None)
 
-    with patch("custom_components.solvis_leo.create_modbus_client", return_value=client):
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
         assert await hass.config_entries.async_reload(entry.entry_id)
         await hass.async_block_till_done()
     coordinator = hass.data[DOMAIN][entry.entry_id][DATA_COORDINATOR]
@@ -758,7 +758,7 @@ async def test_new_parameter_registers_are_skipped_until_enabled_and_report_reco
         assert client.request_count(reg_type, address) == 0
         registry.async_update_entity(entity_id, disabled_by=None)
 
-    with patch("custom_components.solvis_leo.create_modbus_client", return_value=client):
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
         assert await hass.config_entries.async_reload(entry.entry_id)
         await hass.async_block_till_done()
 

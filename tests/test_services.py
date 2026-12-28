@@ -9,7 +9,7 @@ import voluptuous as vol
 import yaml
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.selector import selector
-from pymodbus.exceptions import ConnectionException
+from modbus_connection import ModbusConnectionError
 
 from custom_components.solvis_leo import async_setup
 from custom_components.solvis_leo import services
@@ -37,6 +37,7 @@ async def test_service_returns_data_and_survives_entry_unload(hass, monkeypatch)
     assert response["config_entry_id"] == entry.entry_id
     assert response["results"] == [{"register": 33024}]
     scan.assert_awaited_once_with(
+        hass=hass,
         host="172.16.0.73",
         port=502,
         start_address=33024,
@@ -122,7 +123,7 @@ async def test_multiple_entries_require_an_explicit_target(hass, monkeypatch):
 
 async def test_scan_connection_error_becomes_a_home_assistant_error(hass, monkeypatch):
     await setup_recorded_anlage(hass)
-    monkeypatch.setattr(services, "scan_modbus_range", AsyncMock(side_effect=ConnectionException("offline")))
+    monkeypatch.setattr(services, "scan_modbus_range", AsyncMock(side_effect=ModbusConnectionError("offline")))
     with pytest.raises(HomeAssistantError, match="Could not start the Modbus scan"):
         await call_scan(hass)
 

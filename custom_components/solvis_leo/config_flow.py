@@ -100,6 +100,13 @@ class SolvisOptionsFlow(config_entries.OptionsFlow):
             except vol.Invalid as exc:
                 errors["base"] = exc.error_message
             else:
+                entry = self.hass.config_entries.async_get_entry(self.entry_id)
+                if entry is not None and entry.state is not config_entries.ConfigEntryState.LOADED:
+                    self.hass.config_entries.async_update_entry(
+                        entry,
+                        data={**entry.data, **user_input},
+                    )
+                    self.hass.config_entries.async_schedule_reload(entry.entry_id)
                 return self.async_create_entry(title=self._title, data=user_input)
 
         return self.async_show_form(

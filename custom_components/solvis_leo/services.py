@@ -7,7 +7,7 @@ import voluptuous as vol
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse, callback
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from pymodbus.exceptions import ModbusException
+from modbus_connection import ModbusError
 
 from .const import CONF_HOST, CONF_PORT, DOMAIN
 from .modbus_scan import scan_modbus_range
@@ -69,8 +69,8 @@ def async_setup_services(hass: HomeAssistant) -> None:
         options = {key: value for key, value in call.data.items() if key != "config_entry_id"}
         async with lock:
             try:
-                result = await scan_modbus_range(host=entry.data[CONF_HOST], port=entry.data[CONF_PORT], **options)
-            except (ModbusException, OSError, TimeoutError) as error:
+                result = await scan_modbus_range(hass=hass, host=entry.data[CONF_HOST], port=entry.data[CONF_PORT], **options)
+            except (ModbusError, OSError, TimeoutError) as error:
                 raise HomeAssistantError(f"Could not start the Modbus scan: {error}") from error
         return {**result, "config_entry_id": entry.entry_id}
 

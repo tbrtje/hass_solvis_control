@@ -4,17 +4,16 @@ Dummies for Testing
 Version: v2.1.0
 """
 
-from pymodbus.exceptions import ConnectionException, ModbusException
+from modbus_connection import ModbusError
+
 from custom_components.solvis_leo.const import (
-    CONF_NAME,
     CONF_HOST,
+    CONF_NAME,
     CONF_PORT,
     POLL_RATE_DEFAULT,
     POLL_RATE_HIGH,
     POLL_RATE_SLOW,
 )
-
-
 from custom_components.solvis_leo.registers import EntityType
 
 
@@ -83,63 +82,33 @@ class DummyEntity:
         self.disabled = disabled
 
 
-class DummyModbusResponse:
-    def __init__(self, registers, error=False):
-        self.registers = registers
-        self._error = error
-
-    def isError(self):
-        return self._error
-
-
 class DummyModbusClient:
     def __init__(
-        self, registers=None, write_response=None, connect_success=True, raise_on_connect=False, host="127.0.0.1", port=502, raise_on_close=False, raise_on_write=False, raise_generic_on_write=False
+        self,
+        registers=None,
+        host="127.0.0.1",
+        port=502,
+        raise_on_write=False,
+        raise_generic_on_write=False,
     ):
-        self.connected = False
-        self.DATATYPE = type("DATATYPE", (), {"INT16": "int16"})
+        self.connected = True
         self.registers = registers if registers is not None else [123]
-        self.write_response = write_response
-        self.connect_success = connect_success
-        self.called_close = False
         self.host = host
         self.port = port
-        self.raise_on_connect = raise_on_connect
-        self.raise_on_close = raise_on_close
         self.raise_on_write = raise_on_write
         self.raise_generic_on_write = raise_generic_on_write
 
-    async def connect(self):
-        if self.raise_on_connect:
-            raise ConnectionException(f"Failed to connect to Modbus device at {self.host}:{self.port}")
-        if not self.connect_success:
-            return False
-        self.connected = True
-        return True
-
     async def read_input_registers(self, address, count):
-        return DummyModbusResponse(self.registers)
+        return list(self.registers[:count])
 
     async def read_holding_registers(self, address, count):
-        return DummyModbusResponse(self.registers)
+        return list(self.registers[:count])
 
-    async def write_register(self, address, value, device_id=1):
+    async def write_register(self, address, value):
         if self.raise_generic_on_write:
             raise Exception("Generic error")
-        elif self.raise_on_write:
-            raise ModbusException("Test modbus error")
-        return self.write_response if self.write_response is not None else DummyModbusResponse(self.registers)
-
-    def convert_from_registers(self, registers, data_type, word_order):
-        if not registers:
-            return None
-        return registers[0]
-
-    def close(self):
-        self.called_close = True
-        self.connected = False
-        if self.raise_on_close:
-            raise Exception("Close failed")
+        if self.raise_on_write:
+            raise ModbusError("Test modbus error")
 
 
 class DummyRegister:
@@ -157,6 +126,7 @@ class DummyRegister:
         datatype="INT16",
         input_type=0,
         enabled_by_default=True,
+        suggested_precision=1,
     ):
         self.name = name
         self.address = address
@@ -170,3 +140,4 @@ class DummyRegister:
         self.multiplier = multiplier
         self.absolute_value = absolute_value
         self.byte_swap = byte_swap
+        self.suggested_precision = suggested_precision
