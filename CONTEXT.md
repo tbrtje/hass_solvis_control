@@ -56,7 +56,7 @@ _Avoid_: heating loop, zone (a "zone" here is a tank zone)
 
 **Speicherzone**:
 A volume of the stratified tank between two Fühler, used to compute stored energy.
-The Leo has two: 80 l between S1 and S4, 100 l between S4 and S9.
+The Leo has two: 97 l between S1 and S4, 83 l between S4 and S9 (179 l actual, 180 l nominal per MAL-LEO 35976-2b).
 _Avoid_: layer, stratum, tank section
 
 **Heizstab**:

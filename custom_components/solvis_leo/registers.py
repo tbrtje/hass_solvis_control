@@ -34,6 +34,7 @@ class PollingGroup(IntEnum):
 
 class DataType(StrEnum):
     INT16 = "INT16"
+    UINT16 = "UINT16"
     UINT32 = "UINT32"
 
 

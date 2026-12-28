@@ -153,13 +153,19 @@ class SolvisModbusCoordinator(DataUpdateCoordinator):
             if register.datatype == DataType.UINT32:
                 return round((words[0] | words[1] << 16) * register.multiplier, 2)
             return words
-        raw = self.modbus.convert_from_registers(words, data_type=self.modbus.DATATYPE.INT16, word_order="big")
-        if register.byte_swap:
-            raw = struct.unpack("<h", struct.pack(">h", raw))[0]
+        if register.datatype == DataType.UINT16:
+            raw = words[0] & 0xFFFF
+            if register.byte_swap:
+                raw = struct.unpack("<H", struct.pack(">H", raw))[0]
+        else:
+            raw = self.modbus.convert_from_registers(words, data_type=self.modbus.DATATYPE.INT16, word_order="big")
+            if register.byte_swap:
+                raw = struct.unpack("<h", struct.pack(">h", raw))[0]
         if register.register == RegisterType.INPUT and register.address in SC3_TEMPERATURE_ADDRESSES and raw in SC3_INVALID_TEMPERATURE_READINGS:
             _LOGGER.debug("[%s | %s] Invalid temperature reading: %s", register.name, register.address, raw)
             return None
-        value = round(raw * register.multiplier, 2)
+        precision = max(2, getattr(register, "suggested_precision", 0) or 0)
+        value = round(raw * register.multiplier, precision)
         return abs(value) if register.absolute_value else value
 
     async def async_write_register(self, name: str, raw_value: int) -> None:

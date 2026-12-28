@@ -129,6 +129,30 @@
 			},
 			"hkr3_heating_curve_slope":{
 				"name":"HKR3 Heizkurve Steilheit"
+			},
+			"hkr1_vacation_home_temp":{
+				"name":"HKR1 Urlaub zu Hause Temperatur"
+			},
+			"hkr1_vacation_home_duration":{
+				"name":"HKR1 Urlaub zu Hause Dauer"
+			},
+			"hkr1_vacation_home_heating_start":{
+				"name":"HKR1 Urlaub zu Hause Heizen Start"
+			},
+			"hkr1_vacation_home_heating_stop":{
+				"name":"HKR1 Urlaub zu Hause Heizen Stop"
+			},
+			"hkr1_vacation_away_temp":{
+				"name":"HKR1 Urlaub auswärts Temperatur"
+			},
+			"hkr1_vacation_away_return_day":{
+				"name":"HKR1 Urlaub auswärts bis Tag"
+			},
+			"hkr1_vacation_away_return_month":{
+				"name":"HKR1 Urlaub auswärts bis Monat"
+			},
+			"hkr1_vacation_away_return_year":{
+				"name":"HKR1 Urlaub auswärts bis Jahr"
 			}
 		},
 		"select":{
@@ -520,6 +544,117 @@
 			},
 			"eco_schedule":{
 				"name":"Eco Wochenplan"
+			},
+			"hkr1_status_raw":{
+				"name":"HKR1 Status Rohwert (Bedeutung unklar)"
+			},
+			"hkr1_room_influence":{
+				"name":"HKR1 Raumeinfluss"
+			},
+			"hkr1_start_overshoot":{
+				"name":"HKR1 Einschaltüberhöhung"
+			},
+			"hkr1_preheat_time":{
+				"name":"HKR1 Vorhaltezeit"
+			},
+			"hkr1_flow_temp_max":{
+				"name":"HKR1 maximale Vorlauftemperatur"
+			},
+			"hkr1_flow_temp_min":{
+				"name":"HKR1 minimale Vorlauftemperatur"
+			},
+			"hkr1_offset":{
+				"name":"HKR1 Vorlauf-Offset"
+			},
+			"hkr1_offset_correction":{
+				"name":"HKR1 Vorlauf-Offsetkorrektur"
+			},
+			"hkr1_averaging_period":{
+				"name":"HKR1 Außentemperatur-Mittelwertzeitraum"
+			},
+			"hkr1_room_temp_shutoff_hysteresis":{
+				"name":"HKR1 Raumtemperatur-Abschalthysterese"
+			},
+			"hkr1_outdoor_temp_max":{
+				"name":"HKR1 maximale Außentemperatur-Abschaltgrenze"
+			},
+			"hkr1_outdoor_temp_max_shutoff_hysteresis":{
+				"name":"HKR1 Hysterese obere Außentemperatur-Abschaltgrenze"
+			},
+			"hkr1_outdoor_temp_min":{
+				"name":"HKR1 minimale Außentemperatur-Abschaltgrenze"
+			},
+			"hkr1_outdoor_temp_min_shutoff_hysteresis":{
+				"name":"HKR1 Hysterese untere Außentemperatur-Abschaltgrenze"
+			},
+			"hkr1_frost_outdoor_temp":{
+				"name":"HKR1 Frostschutz-Außentemperatur"
+			},
+			"hkr1_frost_room_temp":{
+				"name":"HKR1 Frostschutz-Raumtemperatur"
+			},
+			"hkr1_mixer_total_runtime":{
+				"name":"HKR1 Mischer-Gesamtlaufzeit"
+			},
+			"hkr1_mixer_cycle_time":{
+				"name":"HKR1 Mischer-Taktzeit"
+			},
+			"hkr1_mixer_runtime_factor":{
+				"name":"HKR1 Mischer-Laufzeitfaktor"
+			},
+			"hkr1_day_temp_time_limit":{
+				"name":"HKR1 Tagbetrieb Temperatur-Zeitlimit"
+			},
+			"hkr1_day_duration_time_limit":{
+				"name":"HKR1 Tagbetrieb Zeitlimitdauer"
+			},
+			"hkr1_setback_temp_time_limit":{
+				"name":"HKR1 Absenkbetrieb Temperatur-Zeitlimit"
+			},
+			"hkr1_setback_duration_time_limit":{
+				"name":"HKR1 Absenkbetrieb Zeitlimitdauer"
+			},
+			"hkr1_mixer_start_phase":{
+				"name":"HKR1 Mischer-Startphase"
+			},
+			"warm_water_mode_raw":{
+				"name":"Warmwasser Modus Rohwert"
+			},
+			"warm_water_start_delta":{
+				"name":"Warmwasser Einschaltdifferenz"
+			},
+			"warm_water_start_limit_delta":{
+				"name":"Warmwasser Startbegrenzungsdifferenz"
+			},
+			"warm_water_min_runtime":{
+				"name":"Warmwasser Mindestlaufzeit"
+			},
+			"warm_water_buffer_min_temp":{
+				"name":"Warmwasser Mindesttemperatur Puffer"
+			},
+			"warm_water_reheat_lockout_time":{
+				"name":"Warmwasser Nachheizen Sperrzeit"
+			},
+			"warm_water_reheat_min_runtime":{
+				"name":"Warmwasser Nachheizen Mindestlaufzeit"
+			},
+			"warm_water_mixing_min_temp":{
+				"name":"Warmwasser Mindesttemperatur Vermischung"
+			},
+			"warm_water_station_selection":{
+				"name":"Warmwasser Stationsauswahl"
+			},
+			"warm_water_pulses_per_liter":{
+				"name":"WW-DFG Impulse pro Liter"
+			},
+			"warm_water_reheat_frost_protection_start_temp":{
+				"name":"Warmwasser Nachheizen Frostschutz Starttemperatur"
+			},
+			"warm_water_reheat_heatpump_output_percent":{
+				"name":"Warmwasser Nachheizen Wärmepumpenleistung prozentual"
+			},
+			"warm_water_reheat_heatpump_output_absolute":{
+				"name":"Warmwasser Nachheizen Wärmepumpenleistung absolut"
 			}
 		},
 		"switch": {
@@ -604,6 +739,15 @@
 			},
 			"eco_schedule_active":{
 				"name":"Eco Wochenplan aktiv"
+			},
+			"hkr1_room_temp_shutoff_enabled":{
+				"name":"HKR1 Abschaltung bei Raumtemperatur aktiv"
+			},
+			"hkr1_outdoor_temp_max_shutoff_enabled":{
+				"name":"HKR1 Abschaltung bei maximaler Außentemperatur aktiv"
+			},
+			"hkr1_outdoor_temp_min_shutoff_enabled":{
+				"name":"HKR1 Abschaltung bei minimaler Außentemperatur aktiv"
 			}
 		}
 	},

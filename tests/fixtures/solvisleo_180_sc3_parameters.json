@@ -86,6 +86,25 @@
       "name": "circulation_operating_mode"
     },
     {
+      "address": 2304,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "warm_water_mode_raw"
+    },
+    {
       "address": 2305,
       "count": 1,
       "holding": {
@@ -105,6 +124,139 @@
       "name": "warm_water_target_temp"
     },
     {
+      "address": 2306,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "warm_water_start_delta"
+    },
+    {
+      "address": 2310,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "name": "warm_water_start_limit_delta"
+    },
+    {
+      "address": 2312,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          60
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          60
+        ]
+      },
+      "name": "warm_water_min_runtime"
+    },
+    {
+      "address": 2313,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "warm_water_buffer_min_temp"
+    },
+    {
+      "address": 2315,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "warm_water_reheat_lockout_time"
+    },
+    {
+      "address": 2316,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "name": "warm_water_reheat_min_runtime"
+    },
+    {
+      "address": 2321,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "warm_water_mixing_min_temp"
+    },
+    {
       "address": 2322,
       "count": 1,
       "holding": {
@@ -122,6 +274,120 @@
         ]
       },
       "name": "warm_water_reheat"
+    },
+    {
+      "address": 2326,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "warm_water_station_selection"
+    },
+    {
+      "address": 2371,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          119
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          119
+        ]
+      },
+      "name": "warm_water_pulses_per_liter"
+    },
+    {
+      "address": 2388,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "warm_water_reheat_frost_protection_start_temp"
+    },
+    {
+      "address": 2390,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "name": "warm_water_reheat_heatpump_output_percent"
+    },
+    {
+      "address": 2391,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "name": "warm_water_reheat_heatpump_output_absolute"
+    },
+    {
+      "address": 2816,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "name": "hkr1_status_raw"
     },
     {
       "address": 2817,
@@ -312,6 +578,652 @@
         ]
       },
       "name": "hkr1_heating_curve_slope"
+    },
+    {
+      "address": 2827,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "hkr1_room_influence"
+    },
+    {
+      "address": 2828,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "hkr1_start_overshoot"
+    },
+    {
+      "address": 2829,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "hkr1_preheat_time"
+    },
+    {
+      "address": 2830,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "name": "hkr1_flow_temp_max"
+    },
+    {
+      "address": 2831,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "hkr1_flow_temp_min"
+    },
+    {
+      "address": 2832,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "hkr1_offset"
+    },
+    {
+      "address": 2833,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "hkr1_offset_correction"
+    },
+    {
+      "address": 2834,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "hkr1_averaging_period"
+    },
+    {
+      "address": 2835,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "hkr1_room_temp_shutoff_enabled"
+    },
+    {
+      "address": 2836,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "hkr1_room_temp_shutoff_hysteresis"
+    },
+    {
+      "address": 2837,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "hkr1_outdoor_temp_max_shutoff_enabled"
+    },
+    {
+      "address": 2838,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          19
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          19
+        ]
+      },
+      "name": "hkr1_outdoor_temp_max"
+    },
+    {
+      "address": 2839,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "name": "hkr1_outdoor_temp_max_shutoff_hysteresis"
+    },
+    {
+      "address": 2840,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "hkr1_outdoor_temp_min_shutoff_enabled"
+    },
+    {
+      "address": 2841,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "hkr1_outdoor_temp_min"
+    },
+    {
+      "address": 2842,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "name": "hkr1_outdoor_temp_min_shutoff_hysteresis"
+    },
+    {
+      "address": 2843,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "name": "hkr1_frost_outdoor_temp"
+    },
+    {
+      "address": 2844,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "hkr1_frost_room_temp"
+    },
+    {
+      "address": 2845,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          120
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          120
+        ]
+      },
+      "name": "hkr1_mixer_total_runtime"
+    },
+    {
+      "address": 2846,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "hkr1_mixer_cycle_time"
+    },
+    {
+      "address": 2847,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          6
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          6
+        ]
+      },
+      "name": "hkr1_mixer_runtime_factor"
+    },
+    {
+      "address": 2848,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          21
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          21
+        ]
+      },
+      "name": "hkr1_day_temp_time_limit"
+    },
+    {
+      "address": 2849,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "hkr1_day_duration_time_limit"
+    },
+    {
+      "address": 2850,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          18
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          18
+        ]
+      },
+      "name": "hkr1_setback_temp_time_limit"
+    },
+    {
+      "address": 2851,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "hkr1_setback_duration_time_limit"
+    },
+    {
+      "address": 2852,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          21
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          21
+        ]
+      },
+      "name": "hkr1_vacation_home_temp"
+    },
+    {
+      "address": 2853,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "hkr1_vacation_home_duration"
+    },
+    {
+      "address": 2854,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          26
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          26
+        ]
+      },
+      "name": "hkr1_vacation_home_heating_start"
+    },
+    {
+      "address": 2855,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          90
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          90
+        ]
+      },
+      "name": "hkr1_vacation_home_heating_stop"
+    },
+    {
+      "address": 2856,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          16
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          16
+        ]
+      },
+      "name": "hkr1_vacation_away_temp"
+    },
+    {
+      "address": 2857,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "hkr1_vacation_away_return_day"
+    },
+    {
+      "address": 2858,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "hkr1_vacation_away_return_month"
+    },
+    {
+      "address": 2859,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2006
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2006
+        ]
+      },
+      "name": "hkr1_vacation_away_return_year"
+    },
+    {
+      "address": 2860,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "name": "hkr1_mixer_start_phase"
     },
     {
       "address": 3073,

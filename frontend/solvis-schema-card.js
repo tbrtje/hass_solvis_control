@@ -75,8 +75,12 @@
         "Pa:bar": (v) => v / 100000,
         "kPa:bar": (v) => v / 100,
       };
-      if (unit !== targetUnit && conversions[`${unit}:${targetUnit}`]) {
-        value = conversions[`${unit}:${targetUnit}`](value);
+      const normalizedUnit = unit.replace(/^L\//, "l/");
+      const normalizedTarget = targetUnit.replace(/^L\//, "l/");
+      if (normalizedUnit !== normalizedTarget && conversions[`${normalizedUnit}:${normalizedTarget}`]) {
+        value = conversions[`${normalizedUnit}:${normalizedTarget}`](value);
+        unit = targetUnit;
+      } else if (normalizedUnit === normalizedTarget) {
         unit = targetUnit;
       }
       const locale = this._hass?.locale?.language || this._hass?.language || "de";

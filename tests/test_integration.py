@@ -42,6 +42,9 @@ EXPECTED_ENTITY_IDS = {
     "binary_sensor.solvisleo_180_hkr1_mixer_heating_circuit_open_a8",
     "binary_sensor.solvisleo_180_hkr1_pump_a3",
     "binary_sensor.solvisleo_180_hkr1_schedule_active",
+    "binary_sensor.solvisleo_180_hkr1_maximum_outdoor_temperature_shutdown_enabled",
+    "binary_sensor.solvisleo_180_hkr1_minimum_outdoor_temperature_shutdown_enabled",
+    "binary_sensor.solvisleo_180_hkr1_room_temperature_shutdown_enabled",
     "binary_sensor.solvisleo_180_hkr2_schedule_active",
     "binary_sensor.solvisleo_180_hkr3_schedule_active",
     "binary_sensor.solvisleo_180_hot_water_schedule_active",
@@ -51,6 +54,14 @@ EXPECTED_ENTITY_IDS = {
     "number.solvisleo_180_hkr1_heating_curve_day_temperature_2",
     "number.solvisleo_180_hkr1_heating_curve_day_temperature_3",
     "number.solvisleo_180_hkr1_heating_curve_set_back_temperature",
+    "number.solvisleo_180_hkr1_holiday_at_home_duration",
+    "number.solvisleo_180_hkr1_holiday_at_home_heating_start",
+    "number.solvisleo_180_hkr1_holiday_at_home_heating_stop",
+    "number.solvisleo_180_hkr1_holiday_at_home_temperature",
+    "number.solvisleo_180_hkr1_holiday_away_temperature",
+    "number.solvisleo_180_hkr1_holiday_return_day",
+    "number.solvisleo_180_hkr1_holiday_return_month",
+    "number.solvisleo_180_hkr1_holiday_return_year",
     "number.solvisleo_180_hkr1_slope_of_the_heating_curve",
     "number.solvisleo_180_hkr1_room_temp",
     "number.solvisleo_180_hkr2_fix_flow_day_temperature",
@@ -104,12 +115,36 @@ EXPECTED_ENTITY_IDS = {
     "sensor.solvisleo_180_heating_buffer_top_temperature_s4",
     "sensor.solvisleo_180_heating_circuits_heat_output",
     "sensor.solvisleo_180_hkr1_control_state",
+    "sensor.solvisleo_180_hkr1_day_mode_temperature_time_limit",
+    "sensor.solvisleo_180_hkr1_day_mode_time_limit_duration",
     "sensor.solvisleo_180_hkr1_demand_temperature",
     "sensor.solvisleo_180_hkr1_flow_mode",
+    "sensor.solvisleo_180_hkr1_flow_temperature_offset",
+    "sensor.solvisleo_180_hkr1_flow_temperature_offset_correction",
+    "sensor.solvisleo_180_hkr1_lead_time",
+    "sensor.solvisleo_180_hkr1_lower_outdoor_temperature_shutdown_hysteresis",
+    "sensor.solvisleo_180_hkr1_maximum_flow_temperature",
+    "sensor.solvisleo_180_hkr1_maximum_outdoor_temperature_shutdown_threshold",
+    "sensor.solvisleo_180_hkr1_minimum_flow_temperature",
+    "sensor.solvisleo_180_hkr1_minimum_outdoor_temperature_shutdown_threshold",
     "sensor.solvisleo_180_hkr1_mixer_control_state",
+    "sensor.solvisleo_180_hkr1_mixer_cycle_time",
+    "sensor.solvisleo_180_hkr1_mixer_runtime_factor",
+    "sensor.solvisleo_180_hkr1_mixer_start_phase",
+    "sensor.solvisleo_180_hkr1_mixer_total_runtime",
+    "sensor.solvisleo_180_hkr1_outdoor_frost_protection_temperature",
+    "sensor.solvisleo_180_hkr1_outdoor_temperature_averaging_period",
+    "sensor.solvisleo_180_hkr1_room_frost_protection_temperature",
+    "sensor.solvisleo_180_hkr1_room_influence",
     "sensor.solvisleo_180_hkr1_room_temp",
+    "sensor.solvisleo_180_hkr1_room_temperature_shutdown_hysteresis",
     "sensor.solvisleo_180_hkr1_schedule",
+    "sensor.solvisleo_180_hkr1_setback_temperature_time_limit",
+    "sensor.solvisleo_180_hkr1_setback_time_limit_duration",
+    "sensor.solvisleo_180_hkr1_startup_overshoot",
+    "sensor.solvisleo_180_hkr1_status_raw_value_meaning_unclear",
     "sensor.solvisleo_180_hkr1_supply_temperature_s12",
+    "sensor.solvisleo_180_hkr1_upper_outdoor_temperature_shutdown_hysteresis",
     "sensor.solvisleo_180_hkr2_schedule",
     "sensor.solvisleo_180_hkr3_schedule",
     "sensor.solvisleo_180_heating_circuit_power",
@@ -128,13 +163,26 @@ EXPECTED_ENTITY_IDS = {
     "sensor.solvisleo_180_hkr3_flow_mode",
     "sensor.solvisleo_180_hkr3_mixer_control_state",
     "sensor.solvisleo_180_hkr3_room_temp",
+    "sensor.solvisleo_180_hot_water_buffer_minimum_temperature",
     "sensor.solvisleo_180_hot_water_buffer_temperature_s1",
+    "sensor.solvisleo_180_hot_water_dfg_pulses_per_liter",
     "sensor.solvisleo_180_hot_water_heat_output",
+    "sensor.solvisleo_180_hot_water_minimum_mixing_temperature",
+    "sensor.solvisleo_180_hot_water_minimum_runtime",
+    "sensor.solvisleo_180_hot_water_mode_raw_value",
     "sensor.solvisleo_180_hot_water_pump_mode",
     "sensor.solvisleo_180_hot_water_pump_o5",
     "sensor.solvisleo_180_hot_water_power",
+    "sensor.solvisleo_180_hot_water_reheat_absolute_heat_pump_output",
+    "sensor.solvisleo_180_hot_water_reheat_frost_protection_start_temperature",
+    "sensor.solvisleo_180_hot_water_reheat_heat_pump_output_percentage",
+    "sensor.solvisleo_180_hot_water_reheat_lockout_time",
+    "sensor.solvisleo_180_hot_water_reheat_minimum_runtime",
     "sensor.solvisleo_180_warm_water_power_calculated",
     "sensor.solvisleo_180_hot_water_schedule",
+    "sensor.solvisleo_180_hot_water_start_differential",
+    "sensor.solvisleo_180_hot_water_start_limit_differential",
+    "sensor.solvisleo_180_hot_water_station_selection",
     "sensor.solvisleo_180_hot_water_temperature_s2",
     "sensor.solvisleo_180_hot_water_volume_flow_s18",
     "sensor.solvisleo_180_message_1_code",
@@ -240,13 +288,19 @@ async def test_setup_exposes_the_recorded_anlage(hass) -> None:
     assert registry.entities["sensor.solvisleo_180_stored_energy_of_stratified_storage_reference_12_degc"].unique_id == "33024_stored_energy_12"
     assert registry.entities["sensor.solvisleo_180_warm_water_power_calculated"].unique_id == "33025_warm_water_power_calculated"
     assert hass.states.get("sensor.solvisleo_180_hot_water_buffer_temperature_s1").state == "49.5"
-    assert hass.states.get("sensor.solvisleo_180_stored_energy_of_stratified_storage_reference_12_degc").state == "5.0"
+    assert hass.states.get("sensor.solvisleo_180_stored_energy_of_stratified_storage_reference_12_degc").state == "5.3"
     assert hass.states.get("sensor.solvisleo_180_warm_water_power_calculated").state == "0.0"
     assert hass.states.get("number.solvisleo_180_warm_water_target_temp").state == "47"
     assert hass.states.get("select.solvisleo_180_hkr_1_operating_mode").state == "5"
     assert hass.states.get("switch.solvisleo_180_warm_water_reheat_start").state == "off"
     assert hass.states.get("binary_sensor.solvisleo_180_heat_pump_charging_pump_a2").state == "on"
     assert hass.states.get("update.solvisleo_180_firmware_sc").state == "unknown"
+    s18_state = hass.states.get("sensor.solvisleo_180_hot_water_volume_flow_s18")
+    assert s18_state.attributes["device_class"] == "volume_flow_rate"
+    assert s18_state.attributes["unit_of_measurement"] == "L/min"
+    s17_state = hass.states.get("sensor.solvisleo_180_solar_volume_flow_s17")
+    assert s17_state.attributes["device_class"] == "volume_flow_rate"
+    assert s17_state.attributes["unit_of_measurement"] == "L/h"
 
 
 @pytest.mark.asyncio
@@ -568,7 +622,7 @@ async def test_default_disabled_entities_are_not_polled_during_first_setup(hass)
         (
             "33024_stored_energy_12",
             [(33024, "warm_water_buffer_temp_s1", 500), (33027, "heating_buffer_upper_temp_s4", 400), (33032, "heating_buffer_lower_temp_s9", 300)],
-            "6.0",
+            "5.9",
         ),
     ],
 )
@@ -683,3 +737,36 @@ async def test_disabling_every_consumer_stops_all_register_reads(hass) -> None:
     assert coordinator.data == {}
     input_reads.assert_not_awaited()
     holding_reads.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_new_parameter_registers_are_skipped_until_enabled_and_report_recorded_values(hass) -> None:
+    """New HKR1, warm-water, and WMZ volume-flow entities stay disabled until opted in."""
+    client, entry, coordinator = await setup_recorded_anlage(hass)
+    registry = er.async_get(hass)
+    targets = (
+        ("sensor.solvisleo_180_heating_circuit_volume_flow", "input", 34319, "0.0", "volume_flow_rate", "L/min"),
+        ("sensor.solvisleo_180_hkr1_maximum_flow_temperature", "holding", 2830, "70", "temperature", "°C"),
+        ("binary_sensor.solvisleo_180_hkr1_maximum_outdoor_temperature_shutdown_enabled", "holding", 2837, "on", None, None),
+        ("number.solvisleo_180_hkr1_holiday_at_home_temperature", "holding", 2852, "21", "temperature", "°C"),
+        ("sensor.solvisleo_180_hot_water_reheat_absolute_heat_pump_output", "holding", 2391, "10.0", "power", "kW"),
+    )
+
+    for entity_id, reg_type, address, *_ in targets:
+        entity = registry.async_get(entity_id)
+        assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+        assert client.request_count(reg_type, address) == 0
+        registry.async_update_entity(entity_id, disabled_by=None)
+
+    with patch("custom_components.solvis_leo.create_modbus_client", return_value=client):
+        assert await hass.config_entries.async_reload(entry.entry_id)
+        await hass.async_block_till_done()
+
+    for entity_id, reg_type, address, expected_state, expected_dc, expected_unit in targets:
+        assert client.request_count(reg_type, address) == 1
+        state = hass.states.get(entity_id)
+        assert state.state == expected_state
+        if expected_dc is not None:
+            assert state.attributes["device_class"] == expected_dc
+        if expected_unit is not None:
+            assert state.attributes["unit_of_measurement"] == expected_unit

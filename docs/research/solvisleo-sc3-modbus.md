@@ -125,3 +125,28 @@ LEO-MAL   fb6100919491d5eda600941b1cee297589cdf1eee3862a6f7b1dd181a51e6e1d
 LEO-ALS   ee9a9483277fe83e746b7b6c11ebcec4cf7bb63cf0766cf268923e596e828f3e
 RGV       36b85fb092b0583868843fc0458062620fd63745337392b0d597485c46096a68
 ```
+
+## Nachtrag 28.12.2026: Live-Scans und MAL-LEO 35976-2b
+
+- **Aktualisierte Montageanleitung `35976_MAL-LEO.pdf` (`35976-2b`):** Auf Seite 30
+  (*Speicheraufteilung*) weist Solvis `97 l` Warmwasser-Bereitschaftsvolumen,
+  `83 l` Heizungspuffervolumen, `179 l` tatsächliches Volumen und `180 l`
+  Nennvolumen aus.
+- **Live-Scans dieser SolvisLeo 180 über `solvis_leo.scan_modbus_range`:**
+  - `34562` (`0x8702`, `SE_VerbStatus_Client`) verhält sich als 6-Wort-GLT-Block
+    (`34562–34567`, `count=6`): Einzelabfragen auf `34563–34567` liefern sowohl
+    bei FC03 als auch bei FC04 Modbus-Ausnahme 2 (`ILLEGAL DATA ADDRESS`), während
+    `read_input_registers(34562, count=6)` sechs Null-Wörter zurückgibt (ebenso
+    `34560` mit `count=8`).
+  - `4352–4545` (`0x1100–0x11C1`) antwortet vollständig auf FC03 ohne Fehler
+    (194 Register). Sieben Werte sind ungleich 0 (`4357=502`, `4445=502`,
+    `4533=502`, `4539=503`, `4541=60`, `4542=2`, `4544=60`), passend zur
+    SmartEnergy-/Modbus-TCP-Client-/Server-Konfiguration.
+  - `2816–2860` (`HKR1`) und `2304–2391` (Warmwasser) antworten vollständig auf
+    FC03 ohne Fehler.
+- **Speicherreferenz `S3` vs. `S6`:** Sowohl die 24-Stunden-Historie in Home
+  Assistant als auch `inventory/solvisleo_180_sc3.json` zeigen durchgängig
+  `S6 = S3 + 5,0 °C` auf 0,1 K genau. Das bestätigt `S3` als physischen
+  Speicherreferenzfühler gemäß `ALS-LEO` S. 8 und `MAL-LEO` S. 14; `S6` ist an
+  dieser Anlage nicht angeschlossen und bildet per Firmware einen `+5,0 K`-Spiegel
+  von `S3`.

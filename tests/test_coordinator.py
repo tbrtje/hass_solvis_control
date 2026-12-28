@@ -439,3 +439,58 @@ async def test_lost_connection_fails_update(monkeypatch, dummy_coordinator, patc
 
     with pytest.raises(UpdateFailed):
         await dummy_coordinator._async_update_data()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("raw_word", "byte_swap", "expected"),
+    [
+        (40000, False, 40000),
+        (0x409C, True, 40000),
+    ],
+)
+async def test_uint16_decoding_preserves_unsigned_range(dummy_coordinator, monkeypatch, raw_word, byte_swap, expected):
+    reg = DummyRegister(
+        name="unsigned_sensor",
+        address=2816,
+        poll_rate=0,
+        poll_time=0,
+        reg=2,
+        multiplier=1,
+        datatype="UINT16",
+        byte_swap=byte_swap,
+    )
+    reg.suggested_precision = 0
+    monkeypatch.setattr("custom_components.solvis_leo.coordinator.REGISTERS", [reg])
+
+    async def read(address, count=1, **kwargs):
+        return DummyModbusResponse([raw_word])
+
+    dummy_coordinator.modbus.read_holding_registers = read
+
+    data = await dummy_coordinator._async_update_data()
+
+    assert data["unsigned_sensor"] == expected
+
+
+@pytest.mark.asyncio
+async def test_scaling_preserves_suggested_precision_above_two(dummy_coordinator, monkeypatch):
+    reg = DummyRegister(
+        name="fine_sensor",
+        address=2817,
+        poll_rate=0,
+        poll_time=0,
+        reg=2,
+        multiplier=0.001,
+    )
+    reg.suggested_precision = 3
+    monkeypatch.setattr("custom_components.solvis_leo.coordinator.REGISTERS", [reg])
+
+    async def read(address, count=1, **kwargs):
+        return DummyModbusResponse([1234])
+
+    dummy_coordinator.modbus.read_holding_registers = read
+
+    data = await dummy_coordinator._async_update_data()
+
+    assert data["fine_sensor"] == 1.234

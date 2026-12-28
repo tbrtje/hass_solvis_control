@@ -58,8 +58,8 @@ def test_compute_stored_energy_12_uses_the_two_leo_storage_zones(mock_coordinato
 
     rho = 1.0
     c = 4.186
-    e1 = 80 * rho * c * ((t1 + t2) / 2 - 12)
-    e2 = 100 * rho * c * ((t2 + t3) / 2 - 12)
+    e1 = 97 * rho * c * ((t1 + t2) / 2 - 12)
+    e2 = 83 * rho * c * ((t2 + t3) / 2 - 12)
     expected_kwh = (e1 + e2) / 3600
 
     dummy_device_info = DeviceInfo(identifiers={("solvis", "dummy")})
