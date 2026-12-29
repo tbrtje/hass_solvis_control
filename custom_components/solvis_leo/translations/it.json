@@ -782,8 +782,8 @@
 			"solvis_lea_8kw_bivalence_max_temperature":{
 				"name":"Temperatura bivalenza massima SolvisLea 8 kW"
 			},
-			"solvis_lea_11_14kw_bivalence_max_temperature":{
-				"name":"Temperatura bivalenza massima SolvisLea 11/14 kW"
+			"smart_grid_max_operation_limit_temp":{
+				"name":"Temperatura limite funzionamento massimo Smart Grid"
 			},
 			"solvis_lea_heating_circuit_step_period_raw":{
 				"name":"Periodo step circuito riscaldamento SolvisLea (grezzo)"
@@ -889,6 +889,21 @@
 			},
 			"heatpump_heating_rod_modbus_command":{
 				"name":"Comando Modbus resistenza pompa di calore"
+			},
+			"smart_grid_max_operation_hysteresis":{
+				"name":"Isteresi funzionamento massimo Smart Grid"
+			},
+			"smart_grid_max_operation_target_temp":{
+				"name":"Temperatura target funzionamento massimo Smart Grid"
+			},
+			"heatpump_return_limit_hysteresis":{
+				"name":"Isteresi limite ritorno pompa di calore"
+			},
+			"smart_grid_boost_flow_temp_increase":{
+				"name":"Aumento temperatura mandata funzionamento potenziato Smart Grid"
+			},
+			"heatpump_heizstab_switch_threshold":{
+				"name":"Soglia attivazione resistenza elettrica pompa di calore"
 			}
 		},
 		"switch": {

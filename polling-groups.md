@@ -240,7 +240,7 @@ This file is generated from `custom_components/solvis_leo/const.py`. Do not edit
 | slow | 881 | solvis_lea_electric_heater_power_1_eco | sensor |
 | slow | 882 | solvis_lea_electric_heater_power_2_eco | sensor |
 | slow | 883 | solvis_lea_8kw_bivalence_max_temperature | sensor |
-| slow | 884 | solvis_lea_11_14kw_bivalence_max_temperature | sensor |
+| slow | 884 | smart_grid_max_operation_limit_temp | sensor |
 | slow | 885 | solvis_lea_heating_circuit_step_period_raw | sensor |
 | slow | 886 | solvis_lea_heating_circuit_flow_factor_raw | sensor |
 | slow | 887 | solvis_lea_heating_circuit_flow_change_per_step | sensor |
@@ -276,3 +276,8 @@ This file is generated from `custom_components/solvis_leo/const.py`. Do not edit
 | slow | 976 | heatpump_heatloop_integration_factor | sensor |
 | slow | 977 | heatpump_heatloop_max_power_change_rate | sensor |
 | slow | 3633 | heatpump_heating_rod_modbus_command | sensor |
+| slow | 276 | smart_grid_max_operation_hysteresis | sensor |
+| slow | 277 | smart_grid_max_operation_target_temp | sensor |
+| slow | 284 | heatpump_return_limit_hysteresis | sensor |
+| slow | 321 | smart_grid_boost_flow_temp_increase | sensor |
+| slow | 978 | heatpump_heizstab_switch_threshold | sensor |

@@ -782,8 +782,8 @@
 			"solvis_lea_8kw_bivalence_max_temperature":{
 				"name":"SolvisLea 8 kW maximale Bivalenztemperatur"
 			},
-			"solvis_lea_11_14kw_bivalence_max_temperature":{
-				"name":"SolvisLea 11/14 kW maximale Bivalenztemperatur"
+			"smart_grid_max_operation_limit_temp":{
+				"name":"Smart Grid Grenztemperatur max. Betrieb"
 			},
 			"solvis_lea_heating_circuit_step_period_raw":{
 				"name":"SolvisLea Heizkreis-Schrittintervall (Rohwert)"
@@ -889,6 +889,21 @@
 			},
 			"heatpump_heating_rod_modbus_command":{
 				"name":"Wärmepumpe Modbus-Ansteuerung Heizstab"
+			},
+			"smart_grid_max_operation_hysteresis":{
+				"name":"Smart Grid Schalthysterese bei max. Betrieb"
+			},
+			"smart_grid_max_operation_target_temp":{
+				"name":"Smart Grid Zieltemperatur max. Betrieb"
+			},
+			"heatpump_return_limit_hysteresis":{
+				"name":"Wärmepumpe Rücklauf-Begrenzung Hysterese"
+			},
+			"smart_grid_boost_flow_temp_increase":{
+				"name":"Smart Grid Erhöhung VL-Soll verst. Betrieb"
+			},
+			"heatpump_heizstab_switch_threshold":{
+				"name":"Wärmepumpe Heizstab Schaltschwelle"
 			}
 		},
 		"switch": {

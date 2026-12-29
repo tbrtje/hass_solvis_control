@@ -124,6 +124,82 @@
       "name": "solvis_lea_console_logging"
     },
     {
+      "address": 276,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "name": "smart_grid_max_operation_hysteresis"
+    },
+    {
+      "address": 277,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          60
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          60
+        ]
+      },
+      "name": "smart_grid_max_operation_target_temp"
+    },
+    {
+      "address": 284,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "heatpump_return_limit_hysteresis"
+    },
+    {
+      "address": 321,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "name": "smart_grid_boost_flow_temp_increase"
+    },
+    {
       "address": 810,
       "count": 1,
       "holding": {
@@ -881,7 +957,7 @@
           65528
         ]
       },
-      "name": "solvis_lea_11_14kw_bivalence_max_temperature"
+      "name": "smart_grid_max_operation_limit_temp"
     },
     {
       "address": 885,
@@ -1528,6 +1604,25 @@
         ]
       },
       "name": "heatpump_heatloop_max_power_change_rate"
+    },
+    {
+      "address": 978,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "heatpump_heizstab_switch_threshold"
     },
     {
       "address": 2049,

@@ -240,7 +240,7 @@ This file is generated from `custom_components/solvis_leo/const.py`. Do not edit
 | 881 | solvis_lea_electric_heater_power_1_eco | holding | sensor | INT16 | 1 | no | 0.1 | kW | no |
 | 882 | solvis_lea_electric_heater_power_2_eco | holding | sensor | INT16 | 1 | no | 0.1 | kW | no |
 | 883 | solvis_lea_8kw_bivalence_max_temperature | holding | sensor | INT16 | 1 | no | 1 | °C | no |
-| 884 | solvis_lea_11_14kw_bivalence_max_temperature | holding | sensor | INT16 | 1 | no | 1 | °C | no |
+| 884 | smart_grid_max_operation_limit_temp | holding | sensor | INT16 | 1 | no | 1 | °C | no |
 | 885 | solvis_lea_heating_circuit_step_period_raw | holding | sensor | INT16 | 1 | no | 1 | — | no |
 | 886 | solvis_lea_heating_circuit_flow_factor_raw | holding | sensor | INT16 | 1 | no | 1 | — | no |
 | 887 | solvis_lea_heating_circuit_flow_change_per_step | holding | sensor | INT16 | 1 | no | 0.1 | L/min | no |
@@ -276,3 +276,8 @@ This file is generated from `custom_components/solvis_leo/const.py`. Do not edit
 | 976 | heatpump_heatloop_integration_factor | holding | sensor | INT16 | 1 | no | 1 | W/(K·s) | no |
 | 977 | heatpump_heatloop_max_power_change_rate | holding | sensor | INT16 | 1 | no | 1 | W/s | no |
 | 3633 | heatpump_heating_rod_modbus_command | holding | sensor | INT16 | 1 | no | 1 | — | no |
+| 276 | smart_grid_max_operation_hysteresis | holding | sensor | INT16 | 1 | no | 1 | K | no |
+| 277 | smart_grid_max_operation_target_temp | holding | sensor | INT16 | 1 | no | 1 | °C | no |
+| 284 | heatpump_return_limit_hysteresis | holding | sensor | INT16 | 1 | no | 1 | K | no |
+| 321 | smart_grid_boost_flow_temp_increase | holding | sensor | INT16 | 1 | no | 1 | K | no |
+| 978 | heatpump_heizstab_switch_threshold | holding | sensor | INT16 | 1 | no | 0.1 | kW | no |

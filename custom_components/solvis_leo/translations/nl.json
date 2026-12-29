@@ -782,8 +782,8 @@
 			"solvis_lea_8kw_bivalence_max_temperature":{
 				"name":"SolvisLea maximale bivalentietemperatuur 8 kW"
 			},
-			"solvis_lea_11_14kw_bivalence_max_temperature":{
-				"name":"SolvisLea maximale bivalentietemperatuur 11/14 kW"
+			"smart_grid_max_operation_limit_temp":{
+				"name":"Smart Grid grenstemperatuur max. bedrijf"
 			},
 			"solvis_lea_heating_circuit_step_period_raw":{
 				"name":"SolvisLea stapinterval verwarmingscircuit (ruw)"
@@ -889,6 +889,21 @@
 			},
 			"heatpump_heating_rod_modbus_command":{
 				"name":"Modbus-aansturing elektrisch element warmtepomp"
+			},
+			"smart_grid_max_operation_hysteresis":{
+				"name":"Smart Grid schakelhysterese max. bedrijf"
+			},
+			"smart_grid_max_operation_target_temp":{
+				"name":"Smart Grid doeltemperatuur max. bedrijf"
+			},
+			"heatpump_return_limit_hysteresis":{
+				"name":"Warmtepomp retourbegrenzing hysterese"
+			},
+			"smart_grid_boost_flow_temp_increase":{
+				"name":"Smart Grid verhoging aanvoertemperatuur versterkt bedrijf"
+			},
+			"heatpump_heizstab_switch_threshold":{
+				"name":"Warmtepomp elektrisch verwarmingselement schakeldrempel"
 			}
 		},
 		"switch": {

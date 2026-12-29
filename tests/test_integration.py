@@ -123,6 +123,7 @@ EXPECTED_ENTITY_IDS = {
     "sensor.solvisleo_180_heat_pump_heat_loop_maximum_power_change_rate",
     "sensor.solvisleo_180_heat_pump_heizstab_modbus_command",
     "sensor.solvisleo_180_heat_pump_heizstab_power_ramp_slope_raw",
+    "sensor.solvisleo_180_heat_pump_heizstab_switch_threshold",
     "sensor.solvisleo_180_heat_pump_hot_water_target_spread",
     "sensor.solvisleo_180_heat_pump_hybrid_heating_bivalent_temperature",
     "sensor.solvisleo_180_heat_pump_hybrid_hot_water_bivalent_temperature",
@@ -131,6 +132,7 @@ EXPECTED_ENTITY_IDS = {
     "sensor.solvisleo_180_heat_pump_output_control_i",
     "sensor.solvisleo_180_heat_pump_output_control_p",
     "sensor.solvisleo_180_heat_pump_power_setpoint_filter_time",
+    "sensor.solvisleo_180_heat_pump_return_limit_hysteresis",
     "sensor.solvisleo_180_heat_pump_return_temperature_sensor_correction",
     "sensor.solvisleo_180_heat_pump_runtime",
     "sensor.solvisleo_180_heat_pump_spread_control_d",
@@ -142,7 +144,6 @@ EXPECTED_ENTITY_IDS = {
     "sensor.solvisleo_180_heat_pump_thermal_heat_output",
     "sensor.solvisleo_180_heat_pump_thermal_output",
     "sensor.solvisleo_180_sc_3_seconds_logging_selection",
-    "sensor.solvisleo_180_solvislea_11_14_kw_maximum_bivalence_temperature",
     "sensor.solvisleo_180_solvislea_8_kw_maximum_bivalence_temperature",
     "sensor.solvisleo_180_solvislea_backup_type_raw",
     "sensor.solvisleo_180_solvislea_charging_pump_afterrun",
@@ -291,6 +292,10 @@ EXPECTED_ENTITY_IDS = {
     "sensor.solvisleo_180_smart_energy_consumer_1_status",
     "sensor.solvisleo_180_smart_energy_grid_power",
     "sensor.solvisleo_180_smart_energy_usable_power",
+    "sensor.solvisleo_180_smart_grid_boost_flow_temperature_increase",
+    "sensor.solvisleo_180_smart_grid_max_operation_hysteresis",
+    "sensor.solvisleo_180_smart_grid_max_operation_limit_temperature",
+    "sensor.solvisleo_180_smart_grid_max_operation_target_temperature",
     "sensor.solvisleo_180_storage_tank_reference_temperature_s3",
     "sensor.solvisleo_180_stored_energy_of_stratified_storage_reference_12_degc",
     "sensor.solvisleo_180_temperature_sensor_s14",
@@ -883,5 +888,39 @@ async def test_pr425_diagnostic_sensors_respect_precision_uint16_and_pwm_units(h
             assert state.attributes["device_class"] == expected_dc
         if expected_unit is not None:
             assert state.attributes["unit_of_measurement"] == expected_unit
+        entity = registry.async_get(entity_id)
+        assert entity.options["sensor"]["suggested_display_precision"] == expected_prec
+
+
+@pytest.mark.asyncio
+async def test_ui_verified_smart_grid_and_heatpump_sensors(hass) -> None:
+    """UI-verified SmartGrid, return-limit and Heizstab sensors stay disabled by default and decode properly."""
+    client, entry, _ = await setup_recorded_anlage(hass)
+    registry = er.async_get(hass)
+    targets = (
+        ("sensor.solvisleo_180_smart_grid_max_operation_hysteresis", "holding", 276, "3", "temperature_delta", "K", 0),
+        ("sensor.solvisleo_180_smart_grid_max_operation_target_temperature", "holding", 277, "60", "temperature", "°C", 0),
+        ("sensor.solvisleo_180_heat_pump_return_limit_hysteresis", "holding", 284, "10", "temperature_delta", "K", 0),
+        ("sensor.solvisleo_180_smart_grid_boost_flow_temperature_increase", "holding", 321, "3", "temperature_delta", "K", 0),
+        ("sensor.solvisleo_180_smart_grid_max_operation_limit_temperature", "holding", 884, "-8", "temperature", "°C", 0),
+        ("sensor.solvisleo_180_heat_pump_heizstab_switch_threshold", "holding", 978, "1.0", "power", "kW", 1),
+    )
+
+    for entity_id, reg_type, address, *_ in targets:
+        entity = registry.async_get(entity_id)
+        assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+        assert client.request_count(reg_type, address) == 0
+        registry.async_update_entity(entity_id, disabled_by=None)
+
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
+        assert await hass.config_entries.async_reload(entry.entry_id)
+        await hass.async_block_till_done()
+
+    for entity_id, reg_type, address, expected_state, expected_dc, expected_unit, expected_prec in targets:
+        assert client.request_count(reg_type, address) == 1
+        state = hass.states.get(entity_id)
+        assert state.state == expected_state
+        assert state.attributes["device_class"] == expected_dc
+        assert state.attributes["unit_of_measurement"] == expected_unit
         entity = registry.async_get(entity_id)
         assert entity.options["sensor"]["suggested_display_precision"] == expected_prec
