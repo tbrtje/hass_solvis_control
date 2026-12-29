@@ -105,12 +105,90 @@ EXPECTED_ENTITY_IDS = {
     "sensor.solvisleo_180_heat_meter_output",
     "sensor.solvisleo_180_heat_pump_charging_pump_mode",
     "sensor.solvisleo_180_heat_pump_charging_pump_o4",
+    "sensor.solvisleo_180_heat_pump_cooling_charging_pump_maximum_flow",
+    "sensor.solvisleo_180_heat_pump_cooling_charging_pump_maximum_pwm",
+    "sensor.solvisleo_180_heat_pump_cooling_charging_pump_minimum_flow",
+    "sensor.solvisleo_180_heat_pump_cooling_charging_pump_minimum_pwm",
+    "sensor.solvisleo_180_heat_pump_cooling_hkr1_mixer_cycle_time",
+    "sensor.solvisleo_180_heat_pump_cooling_hkr1_mixer_runtime_factor",
+    "sensor.solvisleo_180_heat_pump_cooling_hkr1_mixer_total_runtime",
     "sensor.solvisleo_180_heat_pump_electrical_power_consumption",
+    "sensor.solvisleo_180_heat_pump_expected_power_ramp_slope",
+    "sensor.solvisleo_180_heat_pump_fixed_defrost_flow_source",
+    "sensor.solvisleo_180_heat_pump_flow_control_d",
+    "sensor.solvisleo_180_heat_pump_flow_control_i",
+    "sensor.solvisleo_180_heat_pump_flow_control_p",
+    "sensor.solvisleo_180_heat_pump_flow_temperature_sensor_correction",
+    "sensor.solvisleo_180_heat_pump_heat_loop_integration_factor",
+    "sensor.solvisleo_180_heat_pump_heat_loop_maximum_power_change_rate",
+    "sensor.solvisleo_180_heat_pump_heizstab_modbus_command",
+    "sensor.solvisleo_180_heat_pump_heizstab_power_ramp_slope_raw",
+    "sensor.solvisleo_180_heat_pump_hot_water_target_spread",
     "sensor.solvisleo_180_heat_pump_hybrid_heating_bivalent_temperature",
     "sensor.solvisleo_180_heat_pump_hybrid_hot_water_bivalent_temperature",
+    "sensor.solvisleo_180_heat_pump_maximum_heating_spread_offset",
+    "sensor.solvisleo_180_heat_pump_output_control_d",
+    "sensor.solvisleo_180_heat_pump_output_control_i",
+    "sensor.solvisleo_180_heat_pump_output_control_p",
+    "sensor.solvisleo_180_heat_pump_power_setpoint_filter_time",
+    "sensor.solvisleo_180_heat_pump_return_temperature_sensor_correction",
     "sensor.solvisleo_180_heat_pump_runtime",
+    "sensor.solvisleo_180_heat_pump_spread_control_d",
+    "sensor.solvisleo_180_heat_pump_spread_control_i",
+    "sensor.solvisleo_180_heat_pump_spread_control_p",
+    "sensor.solvisleo_180_heat_pump_spread_ramp_slope_raw",
+    "sensor.solvisleo_180_heat_pump_target_flow_ramp_slope_raw",
+    "sensor.solvisleo_180_heat_pump_target_power_ramp_slope_raw",
     "sensor.solvisleo_180_heat_pump_thermal_heat_output",
     "sensor.solvisleo_180_heat_pump_thermal_output",
+    "sensor.solvisleo_180_sc_3_seconds_logging_selection",
+    "sensor.solvisleo_180_solvislea_11_14_kw_maximum_bivalence_temperature",
+    "sensor.solvisleo_180_solvislea_8_kw_maximum_bivalence_temperature",
+    "sensor.solvisleo_180_solvislea_backup_type_raw",
+    "sensor.solvisleo_180_solvislea_charging_pump_afterrun",
+    "sensor.solvisleo_180_solvislea_charging_pump_maximum_flow",
+    "sensor.solvisleo_180_solvislea_charging_pump_minimum_flow",
+    "sensor.solvisleo_180_solvislea_compressor_idle_time",
+    "sensor.solvisleo_180_solvislea_console_logging",
+    "sensor.solvisleo_180_solvislea_electric_heater_power_1",
+    "sensor.solvisleo_180_solvislea_electric_heater_power_1_eco",
+    "sensor.solvisleo_180_solvislea_electric_heater_power_2",
+    "sensor.solvisleo_180_solvislea_electric_heater_power_2_eco",
+    "sensor.solvisleo_180_solvislea_electric_heating_efficiency",
+    "sensor.solvisleo_180_solvislea_flags_raw",
+    "sensor.solvisleo_180_solvislea_frost_protection_outdoor_temperature",
+    "sensor.solvisleo_180_solvislea_heat_pump_frost_protection_temperature",
+    "sensor.solvisleo_180_solvislea_heating_buffer_start_differential",
+    "sensor.solvisleo_180_solvislea_heating_buffer_stop_differential",
+    "sensor.solvisleo_180_solvislea_heating_charging_pump_offset",
+    "sensor.solvisleo_180_solvislea_heating_circuit_flow_change_per_step",
+    "sensor.solvisleo_180_solvislea_heating_circuit_flow_factor_raw",
+    "sensor.solvisleo_180_solvislea_heating_circuit_step_period_raw",
+    "sensor.solvisleo_180_solvislea_heating_pump_controller_d",
+    "sensor.solvisleo_180_solvislea_heating_pump_controller_i",
+    "sensor.solvisleo_180_solvislea_heating_pump_controller_p",
+    "sensor.solvisleo_180_solvislea_heating_pump_regulator_d",
+    "sensor.solvisleo_180_solvislea_heating_pump_regulator_i",
+    "sensor.solvisleo_180_solvislea_heating_pump_regulator_p",
+    "sensor.solvisleo_180_solvislea_heating_start_flow",
+    "sensor.solvisleo_180_solvislea_heating_support_delay",
+    "sensor.solvisleo_180_solvislea_heating_target_offset_raw",
+    "sensor.solvisleo_180_solvislea_hot_water_buffer_start_differential",
+    "sensor.solvisleo_180_solvislea_hot_water_buffer_stop_differential",
+    "sensor.solvisleo_180_solvislea_hot_water_charging_pump_offset",
+    "sensor.solvisleo_180_solvislea_hot_water_heat_pump_output",
+    "sensor.solvisleo_180_solvislea_hot_water_support_delay",
+    "sensor.solvisleo_180_solvislea_maximum_heating_flow_override",
+    "sensor.solvisleo_180_solvislea_maximum_heating_temperature_override",
+    "sensor.solvisleo_180_solvislea_maximum_return_temperature",
+    "sensor.solvisleo_180_solvislea_minimum_heat_pump_output",
+    "sensor.solvisleo_180_solvislea_modbus_baud_rate",
+    "sensor.solvisleo_180_solvislea_modbus_parity",
+    "sensor.solvisleo_180_solvislea_modbus_rtu_address",
+    "sensor.solvisleo_180_solvislea_silent_mode",
+    "sensor.solvisleo_180_solvislea_silent_mode_compressor_speed",
+    "sensor.solvisleo_180_solvislea_specific_power_offset",
+    "sensor.solvisleo_180_solvislea_temperature_undercoverage",
     "sensor.solvisleo_180_heating_buffer_bottom_temperature_s9",
     "sensor.solvisleo_180_heating_buffer_top_temperature_s4",
     "sensor.solvisleo_180_heating_circuits_heat_output",
@@ -770,3 +848,40 @@ async def test_new_parameter_registers_are_skipped_until_enabled_and_report_reco
             assert state.attributes["device_class"] == expected_dc
         if expected_unit is not None:
             assert state.attributes["unit_of_measurement"] == expected_unit
+
+
+@pytest.mark.asyncio
+async def test_pr425_diagnostic_sensors_respect_precision_uint16_and_pwm_units(hass) -> None:
+    """PR #425 diagnostic sensors stay disabled by default and apply precision/unit fixes."""
+    client, entry, _ = await setup_recorded_anlage(hass)
+    registry = er.async_get(hass)
+    targets = (
+        ("sensor.solvisleo_180_solvislea_heating_pump_regulator_p", "holding", 846, "0.05", None, None, 2),
+        ("sensor.solvisleo_180_solvislea_backup_type_raw", "holding", 889, "318", None, None, 0),
+        ("sensor.solvisleo_180_heat_pump_cooling_charging_pump_minimum_pwm", "holding", 911, "30.0", None, "%", 1),
+        ("sensor.solvisleo_180_heat_pump_cooling_charging_pump_maximum_pwm", "holding", 912, "75.0", None, "%", 1),
+        ("sensor.solvisleo_180_heat_pump_heizstab_modbus_command", "holding", 3633, "1", None, None, 0),
+    )
+
+    for entity_id, reg_type, address, *_ in targets:
+        entity = registry.async_get(entity_id)
+        assert entity.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+        assert client.request_count(reg_type, address) == 0
+        registry.async_update_entity(entity_id, disabled_by=None)
+
+    with patch("custom_components.solvis_leo.async_get_unit", return_value=client):
+        assert await hass.config_entries.async_reload(entry.entry_id)
+        await hass.async_block_till_done()
+
+    for entity_id, reg_type, address, expected_state, expected_dc, expected_unit, expected_prec in targets:
+        assert client.request_count(reg_type, address) == 1
+        state = hass.states.get(entity_id)
+        assert state.state == expected_state
+        if expected_dc is None:
+            assert "device_class" not in state.attributes
+        else:
+            assert state.attributes["device_class"] == expected_dc
+        if expected_unit is not None:
+            assert state.attributes["unit_of_measurement"] == expected_unit
+        entity = registry.async_get(entity_id)
+        assert entity.options["sensor"]["suggested_display_precision"] == expected_prec

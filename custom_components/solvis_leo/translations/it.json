@@ -655,6 +655,240 @@
 			},
 			"warm_water_reheat_heatpump_output_absolute":{
 				"name":"Potenza assoluta pompa di calore post-riscaldamento ACS"
+			},
+			"sc3_seconds_logging_selection":{
+				"name":"Selezione registrazione al secondo SC-3"
+			},
+			"solvis_lea_modbus_rtu_address":{
+				"name":"Indirizzo Modbus RTU SolvisLea"
+			},
+			"solvis_lea_modbus_parity":{
+				"name":"Parità Modbus SolvisLea"
+			},
+			"solvis_lea_modbus_baud_rate":{
+				"name":"Velocità Modbus SolvisLea"
+			},
+			"solvis_lea_console_logging":{
+				"name":"Registrazione console SolvisLea"
+			},
+			"solvis_lea_hot_water_charging_pump_offset":{
+				"name":"Offset pompa di carico ACS SolvisLea"
+			},
+			"solvis_lea_charging_pump_afterrun":{
+				"name":"Post-funzionamento pompa di carico SolvisLea"
+			},
+			"solvis_lea_max_return_temperature":{
+				"name":"Temperatura massima di ritorno SolvisLea"
+			},
+			"solvis_lea_hot_water_support_after":{
+				"name":"Ritardo supporto ACS SolvisLea"
+			},
+			"solvis_lea_heating_support_after":{
+				"name":"Ritardo supporto riscaldamento SolvisLea"
+			},
+			"solvis_lea_compressor_idle_time":{
+				"name":"Tempo di riposo compressore SolvisLea"
+			},
+			"solvis_lea_minimum_heatpump_output":{
+				"name":"Potenza minima pompa di calore SolvisLea"
+			},
+			"solvis_lea_hot_water_heatpump_output":{
+				"name":"Potenza pompa di calore ACS SolvisLea"
+			},
+			"solvis_lea_heatpump_frost_protection_temperature":{
+				"name":"Temperatura antigelo pompa di calore SolvisLea"
+			},
+			"solvis_lea_frost_protection_outdoor_temperature":{
+				"name":"Temperatura esterna antigelo SolvisLea"
+			},
+			"solvis_lea_heating_charging_pump_offset":{
+				"name":"Offset pompa di carico riscaldamento SolvisLea"
+			},
+			"solvis_lea_silent_mode":{
+				"name":"Modalità silenziosa SolvisLea"
+			},
+			"solvis_lea_hot_water_buffer_start_delta":{
+				"name":"Differenziale avvio accumulo ACS SolvisLea"
+			},
+			"solvis_lea_hot_water_buffer_stop_delta":{
+				"name":"Differenziale arresto accumulo ACS SolvisLea"
+			},
+			"solvis_lea_heating_buffer_start_delta":{
+				"name":"Differenziale avvio accumulo riscaldamento SolvisLea"
+			},
+			"solvis_lea_heating_buffer_stop_delta":{
+				"name":"Differenziale arresto accumulo riscaldamento SolvisLea"
+			},
+			"solvis_lea_flags_raw":{
+				"name":"Flag SolvisLea (valore grezzo)"
+			},
+			"solvis_lea_silent_compressor_speed":{
+				"name":"Velocità compressore modalità silenziosa SolvisLea"
+			},
+			"solvis_lea_heating_pump_regulator_p":{
+				"name":"Regolatore pompa riscaldamento SolvisLea P"
+			},
+			"solvis_lea_heating_pump_regulator_i":{
+				"name":"Regolatore pompa riscaldamento SolvisLea I"
+			},
+			"solvis_lea_heating_pump_regulator_d":{
+				"name":"Regolatore pompa riscaldamento SolvisLea D"
+			},
+			"solvis_lea_charging_pump_flow_min":{
+				"name":"Portata minima pompa di carico SolvisLea"
+			},
+			"solvis_lea_charging_pump_flow_max":{
+				"name":"Portata massima pompa di carico SolvisLea"
+			},
+			"solvis_lea_heating_start_flow":{
+				"name":"Portata iniziale riscaldamento SolvisLea"
+			},
+			"solvis_lea_heating_flow_override_max":{
+				"name":"Override massimo portata riscaldamento SolvisLea"
+			},
+			"solvis_lea_heating_temperature_override_max":{
+				"name":"Override massimo temperatura riscaldamento SolvisLea"
+			},
+			"solvis_lea_heating_pump_controller_p":{
+				"name":"Regolatore pompa riscaldamento SolvisLea P"
+			},
+			"solvis_lea_heating_pump_controller_i":{
+				"name":"Regolatore pompa riscaldamento SolvisLea I"
+			},
+			"solvis_lea_heating_pump_controller_d":{
+				"name":"Regolatore pompa riscaldamento SolvisLea D"
+			},
+			"solvis_lea_specific_power_offset":{
+				"name":"Offset potenza specifica SolvisLea"
+			},
+			"solvis_lea_temperature_undercoverage":{
+				"name":"Sottocopertura temperatura SolvisLea"
+			},
+			"solvis_lea_electric_heating_efficiency":{
+				"name":"Rendimento riscaldamento elettrico SolvisLea"
+			},
+			"solvis_lea_electric_heater_power_1":{
+				"name":"Potenza resistenza elettrica 1 SolvisLea"
+			},
+			"solvis_lea_electric_heater_power_2":{
+				"name":"Potenza resistenza elettrica 2 SolvisLea"
+			},
+			"solvis_lea_electric_heater_power_1_eco":{
+				"name":"Potenza resistenza elettrica 1 eco SolvisLea"
+			},
+			"solvis_lea_electric_heater_power_2_eco":{
+				"name":"Potenza resistenza elettrica 2 eco SolvisLea"
+			},
+			"solvis_lea_8kw_bivalence_max_temperature":{
+				"name":"Temperatura bivalenza massima SolvisLea 8 kW"
+			},
+			"solvis_lea_11_14kw_bivalence_max_temperature":{
+				"name":"Temperatura bivalenza massima SolvisLea 11/14 kW"
+			},
+			"solvis_lea_heating_circuit_step_period_raw":{
+				"name":"Periodo step circuito riscaldamento SolvisLea (grezzo)"
+			},
+			"solvis_lea_heating_circuit_flow_factor_raw":{
+				"name":"Fattore portata circuito riscaldamento SolvisLea (grezzo)"
+			},
+			"solvis_lea_heating_circuit_flow_change_per_step":{
+				"name":"Variazione portata circuito riscaldamento SolvisLea per step"
+			},
+			"solvis_lea_heating_target_offset_raw":{
+				"name":"Offset setpoint riscaldamento SolvisLea (grezzo)"
+			},
+			"solvis_lea_type_backup_raw":{
+				"name":"Tipo di backup SolvisLea (grezzo)"
+			},
+			"heatpump_cooling_hkr1_mixer_total_runtime":{
+				"name":"Tempo totale miscelatore HKR1 raffrescamento pompa di calore"
+			},
+			"heatpump_cooling_hkr1_mixer_cycle_time":{
+				"name":"Tempo ciclo miscelatore HKR1 raffrescamento pompa di calore"
+			},
+			"heatpump_cooling_hkr1_mixer_runtime_factor":{
+				"name":"Fattore tempo miscelatore HKR1 raffrescamento pompa di calore"
+			},
+			"heatpump_cooling_charging_pump_flow_min":{
+				"name":"Portata minima pompa di carico raffrescamento"
+			},
+			"heatpump_cooling_charging_pump_flow_max":{
+				"name":"Portata massima pompa di carico raffrescamento"
+			},
+			"heatpump_cooling_charging_pump_pwm_min":{
+				"name":"PWM minimo pompa di carico raffrescamento"
+			},
+			"heatpump_cooling_charging_pump_pwm_max":{
+				"name":"PWM massimo pompa di carico raffrescamento"
+			},
+			"heatpump_defrost_flow_source_fixed":{
+				"name":"Portata sbrinamento pompa di calore fissa"
+			},
+			"heatpump_regulation_spread_p":{
+				"name":"Regolazione differenziale pompa di calore P"
+			},
+			"heatpump_regulation_spread_i":{
+				"name":"Regolazione differenziale pompa di calore I"
+			},
+			"heatpump_regulation_spread_d":{
+				"name":"Regolazione differenziale pompa di calore D"
+			},
+			"heatpump_regulation_output_p":{
+				"name":"Regolazione potenza pompa di calore P"
+			},
+			"heatpump_regulation_output_i":{
+				"name":"Regolazione potenza pompa di calore I"
+			},
+			"heatpump_regulation_output_d":{
+				"name":"Regolazione potenza pompa di calore D"
+			},
+			"heatpump_regulation_flow_p":{
+				"name":"Regolazione portata pompa di calore P"
+			},
+			"heatpump_regulation_flow_i":{
+				"name":"Regolazione portata pompa di calore I"
+			},
+			"heatpump_regulation_flow_d":{
+				"name":"Regolazione portata pompa di calore D"
+			},
+			"heatpump_expected_power_ramp_slope":{
+				"name":"Pendenza rampa potenza prevista pompa di calore"
+			},
+			"heatpump_setpoint_power_ramp_slope_raw":{
+				"name":"Pendenza rampa setpoint potenza pompa di calore (grezza)"
+			},
+			"heatpump_heating_rod_power_ramp_slope_raw":{
+				"name":"Pendenza rampa potenza resistenza pompa di calore (grezza)"
+			},
+			"heatpump_setpoint_flow_ramp_slope_raw":{
+				"name":"Pendenza rampa setpoint portata pompa di calore (grezza)"
+			},
+			"heatpump_hot_water_target_spread":{
+				"name":"Differenziale ACS pompa di calore"
+			},
+			"heatpump_heating_spread_offset_max":{
+				"name":"Offset massimo differenziale riscaldamento pompa di calore"
+			},
+			"heatpump_power_setpoint_filter_time":{
+				"name":"Tempo filtro setpoint potenza pompa di calore"
+			},
+			"heatpump_spread_ramp_slope_raw":{
+				"name":"Pendenza rampa differenziale pompa di calore (grezza)"
+			},
+			"heatpump_flow_temperature_sensor_correction":{
+				"name":"Correzione sensore temperatura mandata pompa di calore"
+			},
+			"heatpump_return_temperature_sensor_correction":{
+				"name":"Correzione sensore temperatura ritorno pompa di calore"
+			},
+			"heatpump_heatloop_integration_factor":{
+				"name":"Fattore integrazione HeatLoopTracker pompa di calore"
+			},
+			"heatpump_heatloop_max_power_change_rate":{
+				"name":"Variazione massima potenza HeatLoopTracker pompa di calore"
+			},
+			"heatpump_heating_rod_modbus_command":{
+				"name":"Comando Modbus resistenza pompa di calore"
 			}
 		},
 		"switch": {

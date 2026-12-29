@@ -29,6 +29,329 @@
       "name": "hkr_number"
     },
     {
+      "address": 6,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "name": "sc3_seconds_logging_selection"
+    },
+    {
+      "address": 19,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          101
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          101
+        ]
+      },
+      "name": "solvis_lea_modbus_rtu_address"
+    },
+    {
+      "address": 20,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "solvis_lea_modbus_parity"
+    },
+    {
+      "address": 21,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "name": "solvis_lea_modbus_baud_rate"
+    },
+    {
+      "address": 26,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "solvis_lea_console_logging"
+    },
+    {
+      "address": 810,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          4
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          4
+        ]
+      },
+      "name": "solvis_lea_hot_water_charging_pump_offset"
+    },
+    {
+      "address": 811,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          120
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          120
+        ]
+      },
+      "name": "solvis_lea_charging_pump_afterrun"
+    },
+    {
+      "address": 816,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65
+        ]
+      },
+      "name": "solvis_lea_max_return_temperature"
+    },
+    {
+      "address": 817,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "solvis_lea_hot_water_support_after"
+    },
+    {
+      "address": 818,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "solvis_lea_heating_support_after"
+    },
+    {
+      "address": 826,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          600
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          600
+        ]
+      },
+      "name": "solvis_lea_compressor_idle_time"
+    },
+    {
+      "address": 827,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "solvis_lea_minimum_heatpump_output"
+    },
+    {
+      "address": 829,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          25
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          25
+        ]
+      },
+      "name": "solvis_lea_hot_water_heatpump_output"
+    },
+    {
+      "address": 830,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          7
+        ]
+      },
+      "name": "solvis_lea_heatpump_frost_protection_temperature"
+    },
+    {
+      "address": 831,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "solvis_lea_frost_protection_outdoor_temperature"
+    },
+    {
+      "address": 832,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "name": "solvis_lea_heating_charging_pump_offset"
+    },
+    {
+      "address": 834,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "solvis_lea_silent_mode"
+    },
+    {
       "address": 838,
       "count": 1,
       "holding": {
@@ -65,6 +388,1146 @@
         ]
       },
       "name": "heatpump_hybrid_heating_bivalence_temp"
+    },
+    {
+      "address": 840,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "name": "solvis_lea_hot_water_buffer_start_delta"
+    },
+    {
+      "address": 841,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "solvis_lea_hot_water_buffer_stop_delta"
+    },
+    {
+      "address": 842,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65534
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65534
+        ]
+      },
+      "name": "solvis_lea_heating_buffer_start_delta"
+    },
+    {
+      "address": 843,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65534
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65534
+        ]
+      },
+      "name": "solvis_lea_heating_buffer_stop_delta"
+    },
+    {
+      "address": 844,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "solvis_lea_flags_raw"
+    },
+    {
+      "address": 845,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "name": "solvis_lea_silent_compressor_speed"
+    },
+    {
+      "address": 846,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "solvis_lea_heating_pump_regulator_p"
+    },
+    {
+      "address": 847,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          4
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          4
+        ]
+      },
+      "name": "solvis_lea_heating_pump_regulator_i"
+    },
+    {
+      "address": 848,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "solvis_lea_heating_pump_regulator_d"
+    },
+    {
+      "address": 850,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "name": "solvis_lea_charging_pump_flow_min"
+    },
+    {
+      "address": 854,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "name": "solvis_lea_charging_pump_flow_max"
+    },
+    {
+      "address": 855,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "name": "solvis_lea_heating_start_flow"
+    },
+    {
+      "address": 856,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "name": "solvis_lea_heating_flow_override_max"
+    },
+    {
+      "address": 857,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          70
+        ]
+      },
+      "name": "solvis_lea_heating_temperature_override_max"
+    },
+    {
+      "address": 870,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          40
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          40
+        ]
+      },
+      "name": "solvis_lea_heating_pump_controller_p"
+    },
+    {
+      "address": 871,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          15
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          15
+        ]
+      },
+      "name": "solvis_lea_heating_pump_controller_i"
+    },
+    {
+      "address": 872,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "name": "solvis_lea_heating_pump_controller_d"
+    },
+    {
+      "address": 876,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          15
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          15
+        ]
+      },
+      "name": "solvis_lea_specific_power_offset"
+    },
+    {
+      "address": 877,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65521
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65521
+        ]
+      },
+      "name": "solvis_lea_temperature_undercoverage"
+    },
+    {
+      "address": 878,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "name": "solvis_lea_electric_heating_efficiency"
+    },
+    {
+      "address": 879,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          32
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          32
+        ]
+      },
+      "name": "solvis_lea_electric_heater_power_1"
+    },
+    {
+      "address": 880,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          56
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          56
+        ]
+      },
+      "name": "solvis_lea_electric_heater_power_2"
+    },
+    {
+      "address": 881,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "solvis_lea_electric_heater_power_1_eco"
+    },
+    {
+      "address": 882,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          32
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          32
+        ]
+      },
+      "name": "solvis_lea_electric_heater_power_2_eco"
+    },
+    {
+      "address": 883,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "solvis_lea_8kw_bivalence_max_temperature"
+    },
+    {
+      "address": 884,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65528
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          65528
+        ]
+      },
+      "name": "solvis_lea_11_14kw_bivalence_max_temperature"
+    },
+    {
+      "address": 885,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "name": "solvis_lea_heating_circuit_step_period_raw"
+    },
+    {
+      "address": 886,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          2
+        ]
+      },
+      "name": "solvis_lea_heating_circuit_flow_factor_raw"
+    },
+    {
+      "address": 887,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "solvis_lea_heating_circuit_flow_change_per_step"
+    },
+    {
+      "address": 888,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "solvis_lea_heating_target_offset_raw"
+    },
+    {
+      "address": 889,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          318
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          318
+        ]
+      },
+      "name": "solvis_lea_type_backup_raw"
+    },
+    {
+      "address": 906,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          150
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          150
+        ]
+      },
+      "name": "heatpump_cooling_hkr1_mixer_total_runtime"
+    },
+    {
+      "address": 907,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          30
+        ]
+      },
+      "name": "heatpump_cooling_hkr1_mixer_cycle_time"
+    },
+    {
+      "address": 908,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          6
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          6
+        ]
+      },
+      "name": "heatpump_cooling_hkr1_mixer_runtime_factor"
+    },
+    {
+      "address": 909,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "name": "heatpump_cooling_charging_pump_flow_min"
+    },
+    {
+      "address": 910,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "name": "heatpump_cooling_charging_pump_flow_max"
+    },
+    {
+      "address": 911,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          300
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          300
+        ]
+      },
+      "name": "heatpump_cooling_charging_pump_pwm_min"
+    },
+    {
+      "address": 912,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          750
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          750
+        ]
+      },
+      "name": "heatpump_cooling_charging_pump_pwm_max"
+    },
+    {
+      "address": 948,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "heatpump_defrost_flow_source_fixed"
+    },
+    {
+      "address": 957,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "name": "heatpump_regulation_spread_p"
+    },
+    {
+      "address": 958,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          15
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          15
+        ]
+      },
+      "name": "heatpump_regulation_spread_i"
+    },
+    {
+      "address": 959,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "heatpump_regulation_spread_d"
+    },
+    {
+      "address": 960,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "heatpump_regulation_output_p"
+    },
+    {
+      "address": 961,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          5
+        ]
+      },
+      "name": "heatpump_regulation_output_i"
+    },
+    {
+      "address": 962,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "heatpump_regulation_output_d"
+    },
+    {
+      "address": 963,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "heatpump_regulation_flow_p"
+    },
+    {
+      "address": 964,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          50
+        ]
+      },
+      "name": "heatpump_regulation_flow_i"
+    },
+    {
+      "address": 965,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "heatpump_regulation_flow_d"
+    },
+    {
+      "address": 966,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          60
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          60
+        ]
+      },
+      "name": "heatpump_expected_power_ramp_slope"
+    },
+    {
+      "address": 967,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          150
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          150
+        ]
+      },
+      "name": "heatpump_setpoint_power_ramp_slope_raw"
+    },
+    {
+      "address": 968,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          400
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          400
+        ]
+      },
+      "name": "heatpump_heating_rod_power_ramp_slope_raw"
+    },
+    {
+      "address": 969,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          200
+        ]
+      },
+      "name": "heatpump_setpoint_flow_ramp_slope_raw"
+    },
+    {
+      "address": 970,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "heatpump_hot_water_target_spread"
+    },
+    {
+      "address": 971,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          3
+        ]
+      },
+      "name": "heatpump_heating_spread_offset_max"
+    },
+    {
+      "address": 972,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          300
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          300
+        ]
+      },
+      "name": "heatpump_power_setpoint_filter_time"
+    },
+    {
+      "address": 973,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "name": "heatpump_spread_ramp_slope_raw"
+    },
+    {
+      "address": 974,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "heatpump_flow_temperature_sensor_correction"
+    },
+    {
+      "address": 975,
+      "count": 1,
+      "holding": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "input": {
+        "nonzero": false,
+        "status": "answer",
+        "values": [
+          0
+        ]
+      },
+      "name": "heatpump_return_temperature_sensor_correction"
+    },
+    {
+      "address": 976,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          10
+        ]
+      },
+      "name": "heatpump_heatloop_integration_factor"
+    },
+    {
+      "address": 977,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          100
+        ]
+      },
+      "name": "heatpump_heatloop_max_power_change_rate"
     },
     {
       "address": 2049,
@@ -1604,6 +3067,25 @@
         ]
       },
       "name": "hkr3_heating_curve_slope"
+    },
+    {
+      "address": 3633,
+      "count": 1,
+      "holding": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "input": {
+        "nonzero": true,
+        "status": "answer",
+        "values": [
+          1
+        ]
+      },
+      "name": "heatpump_heating_rod_modbus_command"
     },
     {
       "address": 3840,
